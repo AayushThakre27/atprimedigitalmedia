@@ -202,10 +202,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .gp-tip b { color: var(--saffron); }
 .gp-restart { display: block; margin: 6px auto 0; }
 
-.hero-bottom { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 20px 32px; flex-wrap: wrap; margin-top: clamp(20px, 2.4vw, 28px); padding-top: clamp(18px, 2.4vw, 24px); background: linear-gradient(rgba(22, 40, 44, .22), rgba(22, 40, 44, .22)) top center / calc(100% - 2 * var(--gutter)) 1px no-repeat; }
+.hero-bottom { position: relative; display: flex; justify-content: flex-end; align-items: center; gap: 20px 32px; flex-wrap: wrap; margin-top: clamp(20px, 2.4vw, 28px); padding-top: clamp(18px, 2.4vw, 24px); background: linear-gradient(rgba(22, 40, 44, .22), rgba(22, 40, 44, .22)) top center / calc(100% - 2 * var(--gutter)) 1px no-repeat; }
 .hero-motto { font-family: var(--display); font-weight: 600; font-size: clamp(1.15rem, 2vw, 1.5rem); letter-spacing: -0.02em; color: var(--teal); }
 .hero-motto span { margin: 0 .4em; opacity: .45; font-weight: 300; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .hero .btn-outline:hover { background: rgba(255, 246, 238, .22); }
 
 /* ---------- AUTOMATION ---------- */
