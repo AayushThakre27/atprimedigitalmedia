@@ -27,7 +27,7 @@
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]");
     if (!a) return;
-    var href = a.getAttribute("href") || "", sec = a.closest("section[id], footer, header, .mobile-bar");
+    var href = a.getAttribute("href") || "", sec = a.closest("section[id], footer, header, .mobile-bar, .call-float, .wa-float");
     var where = sec ? (sec.id || sec.className.split(" ")[0] || sec.tagName.toLowerCase()) : "page";
     if (href.indexOf("https://wa.me/") === 0) track("whatsapp_click", { link_location: where });
     else if (href.indexOf("tel:") === 0) track("call_click", { link_location: where });
