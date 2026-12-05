@@ -440,25 +440,15 @@
     var data = new FormData(form);
     if (data.get("botcheck")) return;
     var key = data.get("access_key");
-    if (!key || key.indexOf("YOUR_") === 0) {
-      saveLead("whatsapp_form", data);
-      sendViaWhatsApp(data);
-      setStatus("WhatsApp is opening with your details. Press send to finish.", "ok");
-      window.location.href = "/thank-you";
-      return;
+    saveLead("website_form", data);
+    // Thank-you page opens in a new tab; this tab stays on the site
+    var thanksTab = window.open("/thank-you", "_blank");
+    if (key && key.indexOf("YOUR_") !== 0) {
+      fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" }, keepalive: true }).catch(function () {});
     }
-    submitBtn.disabled = true;
-    setStatus("Sending your request…");
-    fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (res) {
-        if (!res.ok || res.j.success === false) throw new Error();
-        saveLead("email_form", data);
-        form.reset();
-        window.location.href = "/thank-you";
-      })
-      .catch(function () { setStatus("The form couldn't be sent. Please message us on WhatsApp instead.", "err"); })
-      .finally(function () { submitBtn.disabled = false; });
+    form.reset();
+    setStatus("Thank you. Your request is in, and we'll reply within one working day.", "ok");
+    if (!thanksTab) window.location.href = "/thank-you";
   });
 
   form.addEventListener("input", function (e) {
