@@ -428,6 +428,10 @@
     window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank", "noopener");
   }
 
+  function saveLead(method, data) {
+    try { sessionStorage.setItem("atp_lead", JSON.stringify({ method: method, name: String(data.get("name") || "").trim().split(" ")[0], service: data.get("service") || "", budget: data.get("budget") || "" })); } catch (err) {}
+  }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!validate()) { setStatus("Please complete the highlighted fields.", "err"); return; }
@@ -435,9 +439,10 @@
     if (data.get("botcheck")) return;
     var key = data.get("access_key");
     if (!key || key.indexOf("YOUR_") === 0) {
-      track("generate_lead", { lead_method: "whatsapp_form", service: data.get("service") || "", budget: data.get("budget") || "" });
+      saveLead("whatsapp_form", data);
       sendViaWhatsApp(data);
       setStatus("WhatsApp is opening with your details. Press send to finish.", "ok");
+      setTimeout(function () { window.location.href = "/thank-you"; }, 800);
       return;
     }
     submitBtn.disabled = true;
@@ -446,9 +451,9 @@
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (!res.ok || res.j.success === false) throw new Error();
+        saveLead("email_form", data);
         form.reset();
-        setStatus("Request received. We'll contact you within one working day.", "ok");
-        track("generate_lead", { lead_method: "email_form", service: data.get("service") || "", budget: data.get("budget") || "" });
+        window.location.href = "/thank-you";
       })
       .catch(function () { setStatus("The form couldn't be sent. Please message us on WhatsApp instead.", "err"); })
       .finally(function () { submitBtn.disabled = false; });
