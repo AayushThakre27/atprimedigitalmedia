@@ -108,7 +108,7 @@
           document.getElementById("ty-lead").textContent = "WhatsApp has opened with your details in a new tab. Press send there to finish, and we'll reply within one working day with next steps for your free audit.";
         }
         // Fires once per real form submission (not on refresh or direct visits)
-        window.dataLayer.push({ event: "generate_lead", lead_method: lead.method, service: lead.service || "", budget: lead.budget || "" });
+        window.dataLayer.push({ event: "generate_lead", lead_method: lead.method, service: lead.service || "", budget: lead.budget || "", user_data: { email: lead.email || "", phone_number: lead.phone || "" } });
       }
       document.addEventListener("click", function (e) {
         var a = e.target.closest && e.target.closest("a[href^='https://wa.me/']");
