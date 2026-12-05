@@ -444,7 +444,7 @@
       saveLead("whatsapp_form", data);
       sendViaWhatsApp(data);
       setStatus("WhatsApp is opening with your details. Press send to finish.", "ok");
-      setTimeout(function () { window.location.href = "/thank-you"; }, 800);
+      window.location.href = "/thank-you";
       return;
     }
     submitBtn.disabled = true;
