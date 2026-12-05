@@ -17,6 +17,23 @@
 
   if ($("year")) $("year").textContent = new Date().getFullYear();
 
+  /* ---------- Tracking: events for Google Tag Manager ---------- */
+  window.dataLayer = window.dataLayer || [];
+  function track(event, params) {
+    var o = { event: event };
+    for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) o[k] = params[k];
+    window.dataLayer.push(o);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    var href = a.getAttribute("href") || "", sec = a.closest("section[id], footer, header, .mobile-bar");
+    var where = sec ? (sec.id || sec.className.split(" ")[0] || sec.tagName.toLowerCase()) : "page";
+    if (href.indexOf("https://wa.me/") === 0) track("whatsapp_click", { link_location: where });
+    else if (href.indexOf("tel:") === 0) track("call_click", { link_location: where });
+    else if (href.indexOf("mailto:") === 0) track("email_click", { link_location: where });
+  }, true);
+
   var inr = function (n) { return "₹" + Math.round(n).toLocaleString("en-IN"); };
   var num = function (n) { return Math.round(n).toLocaleString("en-IN"); };
 
@@ -140,6 +157,7 @@
       $("gp-tip").innerHTML = TIPS[answers.budget];
       stage.hidden = true; result.hidden = false; anim(result);
       $("gp-rtitle").focus({ preventScroll: true });
+      track("growth_plan_complete", { business_type: label(0, answers.biz), goal: label(1, answers.goal), budget: label(2, answers.budget) });
       $("gp-cta").onclick = function () {
         prefillLead("Growth plan: " + label(0, answers.biz) + ", wants more " + label(1, answers.goal).toLowerCase() + ", budget " + label(2, answers.budget) +
           ". Suggested: " + keys.map(function (k) { return C[k][0]; }).join(", ") + ". Please send this plan.", "Complete full-funnel marketing");
@@ -298,6 +316,7 @@
     [cBud, cVal, cClose].forEach(function (el) { el.addEventListener("input", calc); });
     calc();
     $("calc-cta").addEventListener("click", function () {
+      track("roi_forecast_click", { industry: last.industry, ad_budget: last.budget, estimated_roas: Number(last.roas.toFixed(1)) });
       prefillLead("ROI calculator: " + last.industry + ", budget " + inr(last.budget) + "/month. Estimate shown: about " + num(last.leads) +
         " leads at " + inr(last.cpl) + " per lead, " + last.roas.toFixed(1) + "x ROAS. Please send an exact forecast.", "Complete full-funnel marketing");
     });
@@ -333,6 +352,7 @@
     var score = Math.round((total / (QUESTIONS.length * 2)) * 100);
     qBar.style.width = "100%";
     qStage.hidden = true; qResult.hidden = false; animateIn(qResult);
+    track("health_check_complete", { score: score });
 
     var grade, summary, color;
     if (score >= 75) { grade = "Strong Foundation"; color = "#1F7A4D"; summary = "Your basics are in place. The next gains come from scaling ads and sharpening conversion rates."; }
@@ -415,6 +435,7 @@
     if (data.get("botcheck")) return;
     var key = data.get("access_key");
     if (!key || key.indexOf("YOUR_") === 0) {
+      track("generate_lead", { lead_method: "whatsapp_form", service: data.get("service") || "", budget: data.get("budget") || "" });
       sendViaWhatsApp(data);
       setStatus("WhatsApp is opening with your details. Press send to finish.", "ok");
       return;
@@ -427,7 +448,7 @@
         if (!res.ok || res.j.success === false) throw new Error();
         form.reset();
         setStatus("Request received. We'll contact you within one working day.", "ok");
-        if (typeof window.gtag === "function") window.gtag("event", "generate_lead");
+        track("generate_lead", { lead_method: "email_form", service: data.get("service") || "", budget: data.get("budget") || "" });
       })
       .catch(function () { setStatus("The form couldn't be sent. Please message us on WhatsApp instead.", "err"); })
       .finally(function () { submitBtn.disabled = false; });
