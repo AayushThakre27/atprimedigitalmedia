@@ -428,8 +428,10 @@
     window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank", "noopener");
   }
 
+  function toE164(v) { var d = String(v || "").replace(/[^0-9+]/g, ""); if (d.charAt(0) === "+") return d; d = d.replace(/^0+/, ""); if (d.length === 10) return "+91" + d; if (d.length === 12 && d.indexOf("91") === 0) return "+" + d; return d ? "+" + d : ""; }
+
   function saveLead(method, data) {
-    try { sessionStorage.setItem("atp_lead", JSON.stringify({ method: method, name: String(data.get("name") || "").trim().split(" ")[0], service: data.get("service") || "", budget: data.get("budget") || "" })); } catch (err) {}
+    try { sessionStorage.setItem("atp_lead", JSON.stringify({ method: method, name: String(data.get("name") || "").trim().split(" ")[0], service: data.get("service") || "", budget: data.get("budget") || "", email: String(data.get("email") || "").trim().toLowerCase(), phone: toE164(data.get("phone")) })); } catch (err) {}
   }
 
   form.addEventListener("submit", function (e) {
