@@ -472,15 +472,15 @@
         <div class="reach">
           <div class="reach-copy">
             <p class="reach-tag">Nagpur to World</p>
-            <h3>Now Serving Businesses <b>Across India.</b> The World Is Next.</h3>
-            <p>From our base in Nagpur, the heart of India, we plan and run campaigns for businesses across the country, with international markets coming soon.</p>
+            <h3>Rooted in Nagpur. <b>Ready for Every Corner of India.</b></h3>
+            <p>Digital marketing knows no borders. From our base in Nagpur, the heart of India, we work with businesses anywhere in the country through calls, WhatsApp and live dashboards. One day, the world.</p>
             <ul class="reach-legend">
-              <li><span class="lg-dot lg-home"></span>Nagpur, Our Home Base</li>
-              <li><span class="lg-dot lg-live"></span>Serving Pan India</li>
-              <li><span class="lg-dot lg-soon"></span>Worldwide, Coming Soon</li>
+              <li><span class="lg-dot lg-home"></span>Our Home Base</li>
+              <li><span class="lg-dot lg-live"></span>Available Across India</li>
+              <li><span class="lg-dot lg-soon"></span>Where We're Headed</li>
             </ul>
           </div>
-          <figure class="reach-map" id="reach-map"><svg viewBox="0 0 800 440" role="img" aria-label="Map showing AT Prime serving businesses across India from Nagpur, with international markets coming soon"></svg></figure>
+          <figure class="reach-map" id="reach-map"><svg viewBox="0 0 800 440" role="img" aria-label="Map showing AT Prime's home base in Nagpur, available to businesses across India"></svg></figure>
         </div>
       </div>
     </section>
@@ -754,14 +754,15 @@
           .then(function () { return Promise.all([load("https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"), fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json").then(function (r) { return r.json(); })]); })
           .then(function (res) {
             var world = res[1];
-            var proj = d3.geoNaturalEarth1().fitExtent([[8, 8], [792, 432]], { type: "MultiPoint", coordinates: [[-12, 60], [152, 60], [-12, -38], [152, -38]] });
+            var proj = d3.geoNaturalEarth1().fitExtent([[8, 8], [792, 432]], { type: "MultiPoint", coordinates: [[30, 48], [130, 48], [30, -12], [130, -12]] });
             var path = d3.geoPath(proj);
             var defs = el("defs", {}), grad = el("radialGradient", { id: "rm-glow" }, defs);
             el("stop", { offset: "0%", "stop-color": "#F28A21", "stop-opacity": ".75" }, grad);
             el("stop", { offset: "100%", "stop-color": "#F28A21", "stop-opacity": "0" }, grad);
             el("path", { d: path(topojson.merge(world, world.objects.countries.geometries)), "class": "rm-land" });
-            var ic = proj([80, 22]);
-            el("circle", { cx: ic[0], cy: ic[1], r: 62, fill: "url(#rm-glow)" });
+            var ic = proj([80, 22]), rr = proj([98, 22])[0] - ic[0];
+            el("circle", { cx: ic[0], cy: ic[1], r: rr * .95, fill: "url(#rm-glow)" });
+            el("circle", { cx: ic[0], cy: ic[1], r: rr * 1.35, "class": "rm-ring" });
             var home = [79.09, 21.15], h = proj(home), arcs = el("g", {});
             function arc(to, cls) {
               var b = proj(to), mx = (h[0] + b[0]) / 2, my = (h[1] + b[1]) / 2, dx = b[0] - h[0], dy = b[1] - h[1];
@@ -769,11 +770,6 @@
               el("path", { d: "M" + h[0] + " " + h[1] + " Q" + c[0] + " " + c[1] + " " + b[0] + " " + b[1], "class": cls }, arcs);
               return b;
             }
-            [["London", -0.13, 51.51], ["Dubai", 55.27, 25.2], ["Singapore", 103.82, 1.35], ["Tokyo", 139.69, 35.69], ["Sydney", 151.21, -33.87], ["Nairobi", 36.82, -1.29]].forEach(function (c) {
-              var p = arc([c[1], c[2]], "rm-arc-soon");
-              el("circle", { cx: p[0], cy: p[1], r: 4, "class": "rm-soon" }, arcs);
-              el("text", { x: p[0], y: p[1] - 9, "class": "rm-label" }, arcs).textContent = c[0];
-            });
             [[77.21, 28.61], [72.88, 19.08], [77.59, 12.97], [88.36, 22.57], [72.57, 23.02], [78.49, 17.39], [80.27, 13.08], [75.79, 26.91], [91.74, 26.14], [76.27, 9.93], [85.82, 20.3], [75.86, 30.9]].forEach(function (c) {
               var p = arc(c, "rm-arc");
               el("circle", { cx: p[0], cy: p[1], r: 2.4, "class": "rm-city" }, arcs);
