@@ -320,7 +320,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .reach-map { margin: 0; }
 .reach-map svg { display: block; width: 100%; height: auto; }
 .rm-land { fill: rgba(255, 246, 238, .12); }
-.rm-arc { fill: none; stroke: #FFC07A; stroke-width: 1.2; opacity: .9; }
+.rm-arc { fill: none; stroke: #FFC07A; stroke-width: 1.1; stroke-dasharray: 3 4; opacity: .85; }
+.rm-ring { fill: none; stroke: var(--on-dark-muted); stroke-width: 1.2; stroke-dasharray: 5 7; opacity: .55; }
 .rm-arc-soon { fill: none; stroke: var(--on-dark-muted); stroke-width: 1.1; stroke-dasharray: 4 5; opacity: .7; }
 .rm-city { fill: #FFC07A; }
 .rm-soon { fill: var(--teal); stroke: var(--on-dark-muted); stroke-width: 1.5; }
@@ -330,7 +331,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .rm-label-home { font-family: var(--display); font-weight: 700; font-size: 15px; fill: var(--on-dark); text-anchor: start; }
 @media (prefers-reduced-motion: no-preference) {
   .rm-pulse { animation: rmPulse 2.2s ease-out infinite; }
-  .rm-arc-soon { animation: rmDash 1.6s linear infinite; }
+  .rm-ring, .rm-arc { animation: rmDash 1.6s linear infinite; }
 }
 @keyframes rmPulse { from { transform: scale(1); opacity: .9; } to { transform: scale(4); opacity: 0; } }
 @keyframes rmDash { to { stroke-dashoffset: -18; } }
