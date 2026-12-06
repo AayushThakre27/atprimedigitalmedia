@@ -3,7 +3,7 @@
   "use strict";
 
   // ---- Setting: replace with your real WhatsApp number (country code, no + or spaces) ----
-  var WHATSAPP_NUMBER = "919511770648";
+  var WHATSAPP_NUMBER = "918983390648";
 
   var $ = function (id) { return document.getElementById(id); };
   var header = document.querySelector(".site-header");
