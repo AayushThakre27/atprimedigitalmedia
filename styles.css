@@ -156,7 +156,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hero-top .growth { grid-area: card; }
 .hero-art { grid-area: art; align-self: end; margin: 0; }
 .photo { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 20px; background: var(--peach-2); filter: saturate(1.06) contrast(1.03); }
-.hero-art .photo { aspect-ratio: 16 / 8; max-height: 280px; border-radius: 22px; box-shadow: 0 30px 60px -30px rgba(60, 24, 2, .55); }
+.hero-art { margin-left: calc(-1 * var(--gutter)); }
+.hero-art .photo { aspect-ratio: 16 / 8; border-radius: 0; background: none; filter: grayscale(1) contrast(1.1) brightness(1.05); mix-blend-mode: multiply; opacity: .9; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%, #000 82%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 22%, #000 70%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 18%, #000 82%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 22%, #000 70%, transparent 100%); mask-composite: intersect; }
 .photo-band { margin: clamp(28px, 4vw, 44px) 0 clamp(28px, 4vw, 40px); }
 .photo-band .photo { aspect-ratio: 21 / 8; }
 #why-at-prime .photo-band .photo { object-position: center 18%; }
