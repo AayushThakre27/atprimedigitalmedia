@@ -159,6 +159,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hero-art .photo { aspect-ratio: 16 / 8; max-height: 280px; border-radius: 22px; box-shadow: 0 30px 60px -30px rgba(60, 24, 2, .55); }
 .photo-band { margin: clamp(28px, 4vw, 44px) 0 clamp(28px, 4vw, 40px); }
 .photo-band .photo { aspect-ratio: 21 / 8; }
+#why-at-prime .photo-band .photo { object-position: center 18%; }
 .ind-photo { aspect-ratio: 16 / 7; margin-bottom: 22px; border-radius: 14px; }
 .side-photo { margin-top: 28px; aspect-ratio: 16 / 9; }
 .photo-mosaic { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: clamp(28px, 4vw, 44px) 0 clamp(28px, 4vw, 40px); }
