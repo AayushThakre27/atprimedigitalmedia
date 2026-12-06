@@ -161,6 +161,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .photo-band .photo { aspect-ratio: 21 / 8; }
 .ind-photo { aspect-ratio: 16 / 7; margin-bottom: 22px; border-radius: 14px; }
 .side-photo { margin-top: 28px; aspect-ratio: 16 / 9; }
+.photo-mosaic { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: clamp(28px, 4vw, 44px) 0 clamp(28px, 4vw, 40px); }
+.photo-mosaic figure { position: relative; margin: 0; }
+.photo-mosaic .photo { aspect-ratio: 3 / 4; border-radius: 18px; }
+.photo-mosaic figure:nth-child(even) { transform: translateY(22px); }
+.photo-mosaic figcaption { position: absolute; left: 12px; bottom: 12px; padding: 7px 12px; border-radius: 999px; background: rgba(15, 58, 64, .9); color: var(--on-dark); font-family: var(--display); font-weight: 600; font-size: .85rem; letter-spacing: -0.01em; }
 .hero-tagline { font-family: var(--display); font-weight: 300; font-size: clamp(1.8rem, 3.4vw, 2.9rem); letter-spacing: -0.04em; line-height: 1.1; color: var(--saffron-ink); }
 .hero-lede { margin-top: 20px; font-size: clamp(1.02rem, 1.4vw, 1.15rem); color: #3B2210; max-width: 50ch; }
 
@@ -516,6 +521,8 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
   .hero-top { grid-template-areas: "copy" "card" "art"; }
   .hero-art { align-self: start; }
   .photo-band .photo { aspect-ratio: 16 / 9; }
+  .photo-mosaic { grid-template-columns: 1fr 1fr; }
+  .photo-mosaic figure:nth-child(even) { transform: none; }
   .hero-bottom { flex-direction: column; align-items: stretch; }
   .z-row-rev > :first-child { order: 0; }
   .z-head-right { margin-left: 0; text-align: left; }
