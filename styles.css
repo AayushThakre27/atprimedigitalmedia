@@ -305,6 +305,36 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .ind-points li::before { content: ""; position: absolute; left: 16px; top: 50%; width: 14px; height: 2px; background: var(--saffron); }
 .ind-panel .btn { margin-top: 24px; }
 @media (prefers-reduced-motion: no-preference) { .ind-panel { animation: slideIn .3s ease; } }
+/* Pan India reach map */
+.reach { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(24px, 4vw, 48px); align-items: center; margin-top: clamp(40px, 5vw, 64px); padding: clamp(26px, 4vw, 48px); border-radius: 24px; background: var(--teal); color: var(--on-dark); }
+.reach > * { min-width: 0; }
+.reach-tag { font-family: var(--display); font-weight: 600; font-size: .95rem; color: var(--saffron); }
+.reach h3 { margin-top: 10px; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.1; letter-spacing: -0.035em; color: var(--on-dark); }
+.reach h3 b { color: var(--saffron); }
+.reach-copy > p:not(.reach-tag) { margin-top: 14px; color: var(--on-dark-muted); max-width: 42ch; }
+.reach-legend { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; font-size: .95rem; }
+.lg-dot { display: inline-block; width: 12px; height: 12px; margin-right: 10px; border-radius: 50%; vertical-align: -1px; }
+.lg-home { background: var(--on-dark); box-shadow: 0 0 0 4px rgba(255, 246, 238, .25); }
+.lg-live { background: var(--saffron); }
+.lg-soon { border: 2px dashed var(--on-dark-muted); }
+.reach-map { margin: 0; }
+.reach-map svg { display: block; width: 100%; height: auto; }
+.rm-land { fill: rgba(255, 246, 238, .12); }
+.rm-arc { fill: none; stroke: #FFC07A; stroke-width: 1.2; opacity: .9; }
+.rm-arc-soon { fill: none; stroke: var(--on-dark-muted); stroke-width: 1.1; stroke-dasharray: 4 5; opacity: .7; }
+.rm-city { fill: #FFC07A; }
+.rm-soon { fill: var(--teal); stroke: var(--on-dark-muted); stroke-width: 1.5; }
+.rm-home { fill: var(--on-dark); stroke: var(--teal); stroke-width: 2; }
+.rm-pulse { fill: rgba(255, 246, 238, .45); transform-box: fill-box; transform-origin: center; }
+.rm-label { font-family: var(--sans); font-size: 13px; fill: var(--on-dark-muted); text-anchor: middle; paint-order: stroke; stroke: var(--teal); stroke-width: 3px; }
+.rm-label-home { font-family: var(--display); font-weight: 700; font-size: 15px; fill: var(--on-dark); text-anchor: start; }
+@media (prefers-reduced-motion: no-preference) {
+  .rm-pulse { animation: rmPulse 2.2s ease-out infinite; }
+  .rm-arc-soon { animation: rmDash 1.6s linear infinite; }
+}
+@keyframes rmPulse { from { transform: scale(1); opacity: .9; } to { transform: scale(4); opacity: 0; } }
+@keyframes rmDash { to { stroke-dashoffset: -18; } }
+@media (max-width: 860px) { .reach { grid-template-columns: 1fr; } }
 .ind-areas { margin-top: 28px; color: var(--muted); font-size: .98rem; }
 .ind-areas b { color: var(--ink); }
 
