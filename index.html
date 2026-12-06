@@ -469,7 +469,19 @@
             <a href="#contact" class="btn btn-dark" data-service="Complete full-funnel marketing">Get a Plan for Automobile Dealers</a>
           </div>
         </div>
-        <p class="ind-areas"><b>Serving</b> Nagpur, Dharampeth, Civil Lines, Wardha Road, Manish Nagar, Amravati, Wardha, Chandrapur, Pune, Mumbai, and clients across India and abroad.</p>
+        <div class="reach">
+          <div class="reach-copy">
+            <p class="reach-tag">Nagpur to World</p>
+            <h3>Now Serving Businesses <b>Across India.</b> The World Is Next.</h3>
+            <p>From our base in Nagpur, the heart of India, we plan and run campaigns for businesses across the country, with international markets coming soon.</p>
+            <ul class="reach-legend">
+              <li><span class="lg-dot lg-home"></span>Nagpur, Our Home Base</li>
+              <li><span class="lg-dot lg-live"></span>Serving Pan India</li>
+              <li><span class="lg-dot lg-soon"></span>Worldwide, Coming Soon</li>
+            </ul>
+          </div>
+          <figure class="reach-map" id="reach-map"><svg viewBox="0 0 800 440" role="img" aria-label="Map showing AT Prime serving businesses across India from Nagpur, with international markets coming soon"></svg></figure>
+        </div>
       </div>
     </section>
 
@@ -729,5 +741,52 @@
   </a>
 
   <script src="/script.js?v=20261205b" defer></script>
+  <script>
+    (function () {
+      var fig = document.getElementById("reach-map");
+      if (!fig) return;
+      var svg = fig.querySelector("svg"), NS = "http://www.w3.org/2000/svg";
+      function load(src) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+      function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
+      function draw() {
+        load("https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js")
+          .then(function () { return load("https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"); })
+          .then(function () { return Promise.all([load("https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"), fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json").then(function (r) { return r.json(); })]); })
+          .then(function (res) {
+            var world = res[1];
+            var proj = d3.geoNaturalEarth1().fitExtent([[8, 8], [792, 432]], { type: "MultiPoint", coordinates: [[-12, 60], [152, 60], [-12, -38], [152, -38]] });
+            var path = d3.geoPath(proj);
+            var defs = el("defs", {}), grad = el("radialGradient", { id: "rm-glow" }, defs);
+            el("stop", { offset: "0%", "stop-color": "#F28A21", "stop-opacity": ".75" }, grad);
+            el("stop", { offset: "100%", "stop-color": "#F28A21", "stop-opacity": "0" }, grad);
+            el("path", { d: path(topojson.merge(world, world.objects.countries.geometries)), "class": "rm-land" });
+            var ic = proj([80, 22]);
+            el("circle", { cx: ic[0], cy: ic[1], r: 62, fill: "url(#rm-glow)" });
+            var home = [79.09, 21.15], h = proj(home), arcs = el("g", {});
+            function arc(to, cls) {
+              var b = proj(to), mx = (h[0] + b[0]) / 2, my = (h[1] + b[1]) / 2, dx = b[0] - h[0], dy = b[1] - h[1];
+              var c1 = [mx - dy * .3, my + dx * .3], c2 = [mx + dy * .3, my - dx * .3], c = c1[1] < c2[1] ? c1 : c2;
+              el("path", { d: "M" + h[0] + " " + h[1] + " Q" + c[0] + " " + c[1] + " " + b[0] + " " + b[1], "class": cls }, arcs);
+              return b;
+            }
+            [["London", -0.13, 51.51], ["Dubai", 55.27, 25.2], ["Singapore", 103.82, 1.35], ["Tokyo", 139.69, 35.69], ["Sydney", 151.21, -33.87], ["Nairobi", 36.82, -1.29]].forEach(function (c) {
+              var p = arc([c[1], c[2]], "rm-arc-soon");
+              el("circle", { cx: p[0], cy: p[1], r: 4, "class": "rm-soon" }, arcs);
+              el("text", { x: p[0], y: p[1] - 9, "class": "rm-label" }, arcs).textContent = c[0];
+            });
+            [[77.21, 28.61], [72.88, 19.08], [77.59, 12.97], [88.36, 22.57], [72.57, 23.02], [78.49, 17.39], [80.27, 13.08], [75.79, 26.91], [91.74, 26.14], [76.27, 9.93], [85.82, 20.3], [75.86, 30.9]].forEach(function (c) {
+              var p = arc(c, "rm-arc");
+              el("circle", { cx: p[0], cy: p[1], r: 2.4, "class": "rm-city" }, arcs);
+            });
+            el("circle", { cx: h[0], cy: h[1], r: 5, "class": "rm-pulse" });
+            el("circle", { cx: h[0], cy: h[1], r: 5, "class": "rm-home" });
+            el("text", { x: h[0] + 10, y: h[1] + 4, "class": "rm-label rm-label-home" }).textContent = "Nagpur";
+            fig.classList.add("ready");
+          })
+          .catch(function (e) { fig.classList.add("failed"); });
+      }
+      if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); draw(); } }, { rootMargin: "300px" }); io.observe(fig); } else draw();
+    })();
+  </script>
 </body>
 </html>
