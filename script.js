@@ -443,12 +443,18 @@
     saveLead("website_form", data);
     // Thank-you page opens in a new tab; this tab stays on the site
     var thanksTab = window.open("/thank-you", "_blank");
-    if (key && key.indexOf("YOUR_") !== 0) {
-      fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" }, keepalive: true }).catch(function () {});
-    }
+    var sent = (key && key.indexOf("YOUR_") !== 0)
+      ? fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" }, keepalive: true })
+          .then(function (r) { return r.json(); }).then(function (j) { return !!(j && j.success); }).catch(function () { return false; })
+      : Promise.resolve(false);
     form.reset();
     setStatus("Thank you. Your request is in, and we'll reply within one working day.", "ok");
-    if (!thanksTab) window.location.href = "/thank-you";
+    sent.then(function (ok) { if (!ok) setStatus("We couldn't send your details. Please WhatsApp us on +91 89833 90648 or email aayushthakre111@gmail.com.", "err"); });
+    if (!thanksTab) {
+      // Same-tab fallback: wait for delivery (max 5 s) before leaving the page
+      var go = function () { window.location.href = "/thank-you"; };
+      Promise.race([sent, new Promise(function (r) { setTimeout(function () { r("timeout"); }, 5000); })]).then(function (r) { if (r !== false) go(); }, go);
+    }
   });
 
   form.addEventListener("input", function (e) {
