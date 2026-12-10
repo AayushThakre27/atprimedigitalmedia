@@ -430,8 +430,8 @@
 
   function toE164(v) { var d = String(v || "").replace(/[^0-9+]/g, ""); if (d.charAt(0) === "+") return d; d = d.replace(/^0+/, ""); if (d.length === 10) return "+91" + d; if (d.length === 12 && d.indexOf("91") === 0) return "+" + d; return d ? "+" + d : ""; }
 
-  function saveLead(method, data) {
-    try { sessionStorage.setItem("atp_lead", JSON.stringify({ method: method, name: String(data.get("name") || "").trim().split(" ")[0], service: data.get("service") || "", budget: data.get("budget") || "", email: String(data.get("email") || "").trim().toLowerCase(), phone: toE164(data.get("phone")) })); } catch (err) {}
+  function saveLead(method, data, ref) {
+    try { sessionStorage.setItem("atp_lead", JSON.stringify({ method: method, ref: ref || "", name: String(data.get("name") || "").trim().split(" ")[0], service: data.get("service") || "", budget: data.get("budget") || "", email: String(data.get("email") || "").trim().toLowerCase(), phone: toE164(data.get("phone")) })); } catch (err) {}
   }
 
   form.addEventListener("submit", function (e) {
@@ -440,7 +440,10 @@
     var data = new FormData(form);
     if (data.get("botcheck")) return;
     var key = data.get("access_key");
-    saveLead("website_form", data);
+    var crm = window.ATPCRM, ref = crm ? crm.newRef() : "";
+    saveLead("website_form", data, ref);
+    // The CRM and Web3Forms both receive the lead. One success is enough, so either can cover for the other
+    var toCrm = crm && crm.live ? crm.submit(ref, data).then(function () { return true; }, function () { return false; }) : Promise.resolve(false);
     // Thank-you page opens in a new tab; this tab stays on the site
     var btn = form.querySelector('button[type="submit"]');
     if (btn) btn.disabled = true;
@@ -451,7 +454,10 @@
           .then(function (r) { return r.json(); }).then(function (j) { return !!(j && j.success); }).catch(function () { return false; })
       : Promise.resolve(false);
     var timeout = new Promise(function (r) { setTimeout(function () { r(false); }, 10000); });
-    Promise.race([sent, timeout]).then(function (ok) {
+    var either = new Promise(function (done) {
+      var left = 2; [toCrm, sent].forEach(function (p) { p.then(function (ok) { left--; if (ok) done(true); else if (!left) done(false); }); });
+    });
+    Promise.race([either, timeout]).then(function (ok) {
       if (btn) btn.disabled = false;
       if (!ok) { setStatus("We couldn't send your details. Please WhatsApp us on +91 89833 90648 or email aayushthakre111@gmail.com.", "err"); return; }
       form.reset();
