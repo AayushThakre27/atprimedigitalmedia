@@ -442,19 +442,23 @@
     var key = data.get("access_key");
     saveLead("website_form", data);
     // Thank-you page opens in a new tab; this tab stays on the site
-    var thanksTab = window.open("/thank-you", "_blank");
+    var btn = form.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = true;
+    setStatus("Sending your details…", "");
+    // Deliver the lead first, then show the thank-you page, so no lead is lost if the browser leaves this page
     var sent = (key && key.indexOf("YOUR_") !== 0)
       ? fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" }, keepalive: true })
           .then(function (r) { return r.json(); }).then(function (j) { return !!(j && j.success); }).catch(function () { return false; })
       : Promise.resolve(false);
-    form.reset();
-    setStatus("Thank you. Your request is in, and we'll reply within one working day.", "ok");
-    sent.then(function (ok) { if (!ok) setStatus("We couldn't send your details. Please WhatsApp us on +91 89833 90648 or email aayushthakre111@gmail.com.", "err"); });
-    if (!thanksTab) {
-      // Same-tab fallback: wait for delivery (max 5 s) before leaving the page
-      var go = function () { window.location.href = "/thank-you"; };
-      Promise.race([sent, new Promise(function (r) { setTimeout(function () { r("timeout"); }, 5000); })]).then(function (r) { if (r !== false) go(); }, go);
-    }
+    var timeout = new Promise(function (r) { setTimeout(function () { r(false); }, 10000); });
+    Promise.race([sent, timeout]).then(function (ok) {
+      if (btn) btn.disabled = false;
+      if (!ok) { setStatus("We couldn't send your details. Please WhatsApp us on +91 89833 90648 or email aayushthakre111@gmail.com.", "err"); return; }
+      form.reset();
+      setStatus("Thank you. Your request is in, and we'll reply within one working day.", "ok");
+      var thanksTab = window.open("/thank-you", "_blank");
+      if (!thanksTab) window.location.href = "/thank-you";
+    });
   });
 
   form.addEventListener("input", function (e) {
