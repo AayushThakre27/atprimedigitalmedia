@@ -27,9 +27,10 @@
     '<div class="lp-backdrop" data-close></div>' +
     '<div class="lp-card" role="dialog" aria-modal="true" aria-labelledby="lp-title" aria-describedby="lp-sub">' +
       '<button type="button" class="lp-close" data-close aria-label="Close">&times;</button>' +
-      '<p class="lp-kicker">AI at AT. Marketing Engineered.</p>' +
+      '<div class="lp-intro"><p class="lp-kicker">AI at AT. Marketing Engineered.</p>' +
       '<h2 id="lp-title" tabindex="-1">Get a Free Marketing Audit</h2>' +
       '<p id="lp-sub" class="lp-sub">Share four details and Aayush will send you an audit of your website, Google profile, ads and lead follow-up within 48 hours.</p>' +
+      '<ul class="lp-points"><li>Website and Google profile review</li><li>Ads and tracking check</li><li>Gaps in your lead follow-up</li></ul></div>' +
       '<form class="lp-form" novalidate>' +
         '<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
         '<div class="lp-field"><label for="lp-name">Full name</label><input id="lp-name" name="name" type="text" autocomplete="name" required></div>' +
