@@ -13,7 +13,9 @@
   // Anyone who sent the main form never sees the pop-up
   var mainForm = document.getElementById("lead-form");
   if (mainForm) mainForm.addEventListener("submit", function () { set(LS_DONE, "1"); });
-  if (get(LS_DONE) || Date.now() < +(get(LS_SNOOZE) || 0)) return;
+  // Add ?popup to any page address to see the pop-up straight away, even after closing or sending it
+  var FORCE = /[?&]popup\b/.test(location.search);
+  if (!FORCE && (get(LS_DONE) || Date.now() < +(get(LS_SNOOZE) || 0))) return;
 
   var SERVICES = ["Complete full-funnel marketing", "Google Ads", "Meta Ads (Facebook and Instagram)", "Amazon Ads", "LinkedIn Ads and ABM",
     "SEO and AI search", "Social media marketing", "WhatsApp marketing", "Email marketing", "CRM and marketing automation", "Website or landing page", "Branding and creatives"];
@@ -50,7 +52,7 @@
     var r = c.getBoundingClientRect(); return r.top < window.innerHeight * 0.8 && r.bottom > 0;
   }
   function open(why) {
-    if (opened || get(LS_DONE) || contactInView() || document.querySelector(".main-nav.open")) return;
+    if (opened || (!FORCE && (get(LS_DONE) || contactInView() || document.querySelector(".main-nav.open")))) return;
     opened = true; trigger = why; lastFocus = document.activeElement;
     wrap.hidden = false; document.body.classList.add("lp-lock");
     requestAnimationFrame(function () { wrap.classList.add("in"); });
@@ -82,6 +84,7 @@
   function onScroll() { var h = document.documentElement.scrollHeight - window.innerHeight; if (h > 0 && window.scrollY / h > SCROLL_SHARE) open("scroll"); }
   function onLeave(e) { if (e.clientY <= 0 && !e.relatedTarget && Date.now() - start > 8000) open("exit"); }
   var start = Date.now();
+  if (FORCE) setTimeout(function () { open("test"); }, 800);
   window.addEventListener("scroll", onScroll, { passive: true });
   document.addEventListener("mouseout", onLeave);
   function cleanup() { clearTimeout(timer); window.removeEventListener("scroll", onScroll); document.removeEventListener("mouseout", onLeave); }
