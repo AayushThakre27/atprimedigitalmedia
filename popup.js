@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var W3F_KEY = "e80100d4-0e10-4c52-a2d8-9b0892d45c68";
-  var SHOW_AFTER_MS = 30000, SCROLL_SHARE = 0.55, SNOOZE_DAYS = 3;
+  var SHOW_AFTER_MS = 5000, SCROLL_SHARE = 0.55, SNOOZE_DAYS = 3;
   var LS_SNOOZE = "atp_popup_snooze", LS_DONE = "atp_lead_done";
 
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
