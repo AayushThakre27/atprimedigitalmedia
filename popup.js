@@ -29,8 +29,8 @@
       '<button type="button" class="lp-close" data-close aria-label="Close">&times;</button>' +
       '<div class="lp-intro"><p class="lp-kicker">AI at AT. Marketing Engineered.</p>' +
       '<h2 id="lp-title" tabindex="-1">Get a Free Marketing Audit</h2>' +
-      '<p id="lp-sub" class="lp-sub">Share four details and our team will send you an audit of your website, Google profile, ads and lead follow-up within 48 hours.</p>' +
-      '<ul class="lp-points"><li>Website and Google profile review</li><li>Ads and tracking check</li><li>Gaps in your lead follow-up</li></ul></div>' +
+      '<p id="lp-sub" class="lp-sub">Share four details and our team will call you to understand your business and goals. Your free audit is built around that conversation.</p>' +
+      '<ul class="lp-points"><li>A short call to understand your business</li><li>An audit shaped around your goals</li><li>No obligation to sign up</li></ul></div>' +
       '<form class="lp-form" novalidate>' +
         '<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
         '<div class="lp-field"><label for="lp-name">Full name</label><input id="lp-name" name="name" type="text" autocomplete="name" required></div>' +
@@ -38,7 +38,7 @@
         '<div class="lp-field"><label for="lp-email">Work email</label><input id="lp-email" name="email" type="email" autocomplete="email" required></div>' +
         '<div class="lp-field"><label for="lp-service">What do you need?</label><select id="lp-service" name="service" required><option value="">Select a service</option>' +
           SERVICES.map(function (s) { return "<option>" + s + "</option>"; }).join("") + "</select></div>" +
-        '<button type="submit" class="btn btn-saffron lp-submit">Get My Free Audit</button>' +
+        '<button type="submit" class="btn btn-saffron lp-submit">Request My Free Audit</button>' +
         '<p class="lp-status" role="status" aria-live="polite"></p>' +
         '<p class="lp-note">No spam. Your details are never shared.</p>' +
       "</form>" +
