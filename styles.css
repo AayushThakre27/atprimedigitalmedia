@@ -335,6 +335,33 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 @keyframes rmPulse { from { transform: scale(1); opacity: .9; } to { transform: scale(4); opacity: 0; } }
 @keyframes rmDash { to { stroke-dashoffset: -18; } }
+/* ---------- Lead pop-up ---------- */
+.lp-wrap { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; }
+.lp-wrap[hidden] { display: none; }
+.lp-backdrop { position: absolute; inset: 0; background: rgba(15, 32, 36, .62); opacity: 0; transition: opacity .25s ease; }
+.lp-card { position: relative; width: min(440px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; padding: clamp(24px, 4vw, 34px); border-radius: 20px; background: var(--card); color: var(--ink); border-top: 5px solid var(--saffron); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .6); opacity: 0; transform: translateY(18px) scale(.98); transition: opacity .25s ease, transform .25s ease; }
+.lp-wrap.in .lp-backdrop, .lp-wrap.in .lp-card { opacity: 1; }
+.lp-wrap.in .lp-card { transform: none; }
+.lp-close { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 1.7rem; line-height: 1; cursor: pointer; }
+.lp-close:hover, .lp-close:focus-visible { background: var(--peach-2); color: var(--ink); }
+.lp-kicker { font-size: .82rem; font-weight: 600; color: var(--saffron-deep); }
+.lp-card h2 { margin-top: 6px; font-size: clamp(1.45rem, 3.4vw, 1.8rem); letter-spacing: -0.03em; padding-right: 32px; }
+.lp-card h2:focus { outline: none; }
+.lp-sub { margin-top: 8px; font-size: .95rem; color: var(--muted); }
+.lp-form { display: grid; gap: 12px; margin-top: 18px; }
+.lp-field { display: grid; gap: 5px; }
+.lp-field label { font-weight: 600; font-size: .88rem; }
+.lp-field input, .lp-field select { width: 100%; min-height: 46px; padding: 10px 13px; font-size: 1rem; background: #fff; border: 1px solid rgba(22, 40, 44, .28); border-radius: 10px; color: var(--ink); }
+.lp-field input:focus, .lp-field select:focus { outline: none; border-color: var(--saffron-deep); box-shadow: 0 0 0 3px rgba(242, 138, 33, .22); }
+.lp-field.invalid input, .lp-field.invalid select { border-color: #B42318; box-shadow: 0 0 0 3px rgba(180, 35, 24, .12); }
+.lp-submit { width: 100%; margin-top: 4px; justify-content: center; }
+.lp-submit:disabled { opacity: .7; cursor: progress; }
+.lp-status { min-height: 1.3em; font-size: .9rem; font-weight: 500; text-align: center; }
+.lp-status.ok { color: var(--leaf); }
+.lp-status.err { color: #B42318; }
+.lp-note { font-size: .8rem; color: var(--muted); text-align: center; }
+body.lp-lock { overflow: hidden; }
+
 @media (max-width: 860px) { .reach { grid-template-columns: 1fr; } }
 .ind-areas { margin-top: 28px; color: var(--muted); font-size: .98rem; }
 .ind-areas b { color: var(--ink); }
