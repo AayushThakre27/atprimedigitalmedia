@@ -349,6 +349,24 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .lp-card h2:focus { outline: none; }
 .lp-sub { margin-top: 8px; font-size: .95rem; color: var(--muted); }
 .lp-form { display: grid; gap: 12px; margin-top: 18px; }
+/* Lead pop-up: horizontal layout (intro panel beside the form) */
+.lp-card { padding: 0; }
+.lp-intro { padding: 26px 24px 0; }
+.lp-form { padding: 0 24px 24px; }
+.lp-points { display: none; }
+@media (min-width: 760px) {
+  .lp-card { width: min(880px, 100%); display: grid; grid-template-columns: 5fr 7fr; overflow: hidden; }
+  .lp-intro { display: flex; flex-direction: column; justify-content: center; padding: 40px 34px; background: var(--teal); color: var(--on-dark); }
+  .lp-intro .lp-kicker { color: var(--saffron); }
+  .lp-intro h2 { color: var(--on-dark); padding-right: 0; }
+  .lp-intro .lp-sub { color: var(--on-dark-muted); }
+  .lp-points { display: grid; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
+  .lp-points li { position: relative; padding-left: 26px; font-size: .95rem; color: var(--on-dark); }
+  .lp-points li::before { content: ""; position: absolute; left: 2px; top: .35em; width: 12px; height: 7px; border-left: 2px solid var(--saffron); border-bottom: 2px solid var(--saffron); transform: rotate(-45deg); }
+  .lp-form { grid-template-columns: 1fr 1fr; align-content: center; gap: 14px 16px; margin-top: 0; padding: 52px 34px 30px; }
+  .lp-form > :not(.lp-field) { grid-column: 1 / -1; }
+}
+
 .lp-field { display: grid; gap: 5px; }
 .lp-field label { font-weight: 600; font-size: .88rem; }
 .lp-field input, .lp-field select { width: 100%; min-height: 46px; padding: 10px 13px; font-size: 1rem; background: #fff; border: 1px solid rgba(22, 40, 44, .28); border-radius: 10px; color: var(--ink); }
