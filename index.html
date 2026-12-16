@@ -46,7 +46,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261212b">
+  <link rel="stylesheet" href="/styles.css?v=20261217">
 
   <!-- ============ Structured data ============ -->
   <script type="application/ld+json">
@@ -216,6 +216,18 @@
           <li><a href="#automation">AI at AT</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#industries">Industries</a></li>
+          <li class="nav-drop">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="tools-menu">Tools<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="drop-panel" id="tools-menu">
+              <a class="drop-item" href="#crm-tool" data-tool="AT Prime CRM"><strong>AT Prime CRM</strong><span>Every lead, its source and follow-up in one place</span></a>
+              <a class="drop-item" href="#projects-tool" data-tool="Prime Projects"><strong>Prime Projects</strong><span>Boards, time tracking and invoices for client work</span></a>
+              <div class="drop-foot">
+                <span>Sign in</span>
+                <a href="/crm" target="_blank" rel="noopener" data-tool="AT Prime CRM" data-tool-action="sign_in">CRM<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <a href="/projects" target="_blank" rel="noopener" data-tool="Prime Projects" data-tool-action="sign_in">Projects<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </div>
+          </li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
         <a href="#contact" class="btn btn-dark nav-cta">Get a Free Audit</a>
@@ -359,6 +371,89 @@
           <p>Not Sure Which Channels Fit Your Business?</p>
           <a href="#contact" class="btn btn-saffron btn-lg">Get a Free Channel Plan</a>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ OUR TOOLS: in-house software, invite only ============ -->
+    <section class="section tools" id="tools" aria-labelledby="tools-title">
+      <div class="container">
+        <div class="z-head">
+          <p class="eyebrow-tag eyebrow-dark">For Selected Businesses</p>
+          <h2 id="tools-title"><b>Our Tools</b>, Built In-House</h2>
+          <p>The software we use to run our own leads and client projects, now open to selected businesses. Access is by invitation, on a paid plan.</p>
+        </div>
+
+        <article class="tool" id="crm-tool" aria-labelledby="crm-name">
+          <div class="tool-copy">
+            <ul class="tool-tags" aria-label="Access"><li>Invite Only</li><li>Paid Plan</li></ul>
+            <h3 id="crm-name">AT Prime CRM</h3>
+            <p class="tool-line">Every enquiry from your website and ads lands in one place, with where it came from and who to call first.</p>
+            <ul class="tool-points">
+              <li>Enquiries from your website forms saved the moment they arrive</li>
+              <li>Source for every lead: campaign, keyword and ad click</li>
+              <li>The pages each lead viewed before getting in touch</li>
+              <li>Hot and cold rating, so the best lead gets the first call</li>
+            </ul>
+            <div class="tool-actions">
+              <a href="#contact" class="btn btn-saffron" data-service="AT Prime CRM (tool access)" data-tool="AT Prime CRM" data-tool-action="request_access">Request Access</a>
+              <a href="/crm" class="btn btn-line" target="_blank" rel="noopener" data-tool="AT Prime CRM" data-tool-action="sign_in">Sign In<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+            <p class="tool-note">Pricing is shared after a short call, based on your team and lead volume.</p>
+          </div>
+          <figure class="tool-demo" data-video="" data-title="AT Prime CRM demo">
+            <div class="demo-window">
+              <div class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span>crm.atprimedigitalmedia.com</span><b class="demo-soon">Demo Video Coming Soon</b></div>
+              <div class="demo-screen">
+                <div class="mock mock-crm" aria-hidden="true">
+                  <div class="mock-head"><b>Leads</b><span>This week</span></div>
+                  <div class="mock-stats"><p><b>24</b>New</p><p><b>9</b>Hot</p><p><b>6</b>Called</p></div>
+                  <ul class="mock-rows">
+                    <li><span class="mock-name">Dental clinic, Dharampeth</span><span class="mock-src">Google Ads</span><span class="mock-heat hot">Hot</span></li>
+                    <li><span class="mock-name">Coaching institute</span><span class="mock-src">Meta Ads</span><span class="mock-heat hot">Hot</span></li>
+                    <li><span class="mock-name">Interior studio</span><span class="mock-src">SEO</span><span class="mock-heat warm">Warm</span></li>
+                    <li><span class="mock-name">Real estate broker</span><span class="mock-src">WhatsApp</span><span class="mock-heat cold">Cold</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <figcaption>Illustrative preview of the CRM. A demo video is coming soon.</figcaption>
+          </figure>
+        </article>
+
+        <article class="tool tool-rev" id="projects-tool" aria-labelledby="projects-name">
+          <div class="tool-copy">
+            <ul class="tool-tags" aria-label="Access"><li>Invite Only</li><li>Paid Plan</li></ul>
+            <h3 id="projects-name">Prime Projects</h3>
+            <p class="tool-line">Every task, deadline and invoice for your client work in one place, from any phone or laptop.</p>
+            <ul class="tool-points">
+              <li>Boards for every project, with tasks, owners and deadlines</li>
+              <li>Progress your clients can see without chasing you</li>
+              <li>Time tracked against each client project</li>
+              <li>Invoices built from the hours you tracked</li>
+            </ul>
+            <div class="tool-actions">
+              <a href="#contact" class="btn btn-saffron" data-service="Prime Projects (tool access)" data-tool="Prime Projects" data-tool-action="request_access">Request Access</a>
+              <a href="/projects" class="btn btn-line" target="_blank" rel="noopener" data-tool="Prime Projects" data-tool-action="sign_in">Sign In<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+            <p class="tool-note">Pricing is shared after a short call, based on your team and number of clients.</p>
+          </div>
+          <figure class="tool-demo" data-video="" data-title="Prime Projects demo">
+            <div class="demo-window">
+              <div class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span>Prime Projects</span><b class="demo-soon">Demo Video Coming Soon</b></div>
+              <div class="demo-screen">
+                <div class="mock mock-board" aria-hidden="true">
+                  <div class="mock-head"><b>Website Redesign</b><span>12h 40m logged</span></div>
+                  <div class="mock-cols">
+                    <div><p>To Do</p><span class="card">Homepage copy<em>Fri</em></span><span class="card">Client review<em>Mon</em></span></div>
+                    <div><p>In Progress</p><span class="card on">Landing page build<em>3h 20m</em></span></div>
+                    <div><p>Done</p><span class="card done">Sitemap<em>Invoiced</em></span><span class="card done">Brand colours<em>Invoiced</em></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption>Illustrative preview of Prime Projects. A demo video is coming soon.</figcaption>
+          </figure>
+        </article>
       </div>
     </section>
 
@@ -695,6 +790,8 @@
               <option>CRM and marketing automation</option>
               <option>Website or landing page</option>
               <option>Branding and creatives</option>
+              <option>AT Prime CRM (tool access)</option>
+              <option>Prime Projects (tool access)</option>
             </select>
           </div>
           <div class="field">
@@ -745,6 +842,13 @@
         <ul>
           <li><a href="#health-check">Marketing Health Check</a></li>
         </ul>
+        <h2 class="footer-sub">Our Tools</h2>
+        <ul>
+          <li><a href="#crm-tool" data-tool="AT Prime CRM">AT Prime CRM</a></li>
+          <li><a href="#projects-tool" data-tool="Prime Projects">Prime Projects</a></li>
+          <li><a href="/crm" target="_blank" rel="noopener" data-tool="AT Prime CRM" data-tool-action="sign_in">CRM Sign In</a></li>
+          <li><a href="/projects" target="_blank" rel="noopener" data-tool="Prime Projects" data-tool-action="sign_in">Projects Sign In</a></li>
+        </ul>
         <h2 class="footer-sub">Company</h2>
         <ul>
           <li><a href="#industries">Industries</a></li>
@@ -788,6 +892,7 @@
   <script src="/lead-capture.js?v=1" data-crm="https://crm.atprimedigitalmedia.com" defer></script>
   <script src="/script.js?v=crm1" defer></script>
   <script src="/popup.js?v=6" defer></script>
+  <script src="/tools.js?v=1" defer></script>
   <script>
     (function () {
       var fig = document.getElementById("reach-map");
