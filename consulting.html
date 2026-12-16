@@ -130,12 +130,11 @@
     .cs-slot { background: var(--teal); color: var(--on-dark); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
     .cs-step-label { font-size: .85rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--saffron-deep); }
     .cs-slot .cs-step-label { color: var(--saffron); }
-    .cs-qr { width: 230px; height: 230px; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
-    .cs-upi { font-size: 1.05rem; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
-    .cs-copy { min-height: 36px; padding: 4px 14px; border-radius: 8px; border: 1.5px solid rgba(22, 40, 44, .4); background: transparent; font-weight: 700; font-size: .9rem; cursor: pointer; }
-    .cs-copy:hover { border-color: var(--ink); }
-    .cs-payee { font-size: .92rem; color: var(--muted); }
-    .cs-upi-app { display: none; }
+    .cs-price { font-family: var(--display); font-weight: 700; font-size: clamp(2.6rem, 5vw, 3.4rem); line-height: 1; letter-spacing: -0.04em; }
+    .cs-price span { font-size: 1.05rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+    .cs-paylist { display: grid; gap: 8px; color: var(--muted); }
+    .cs-paylist li::before { content: "\2713"; margin-right: 8px; color: var(--saffron-deep); font-weight: 700; }
+    .cs-paybtn { width: 100%; }
     .cs-small { font-size: .9rem; color: var(--muted); }
     .cs-slot .cs-small { color: var(--on-dark-muted); }
     .cs-slot .cs-small a { color: var(--on-dark); text-decoration-color: var(--saffron); text-underline-offset: 3px; }
@@ -144,8 +143,6 @@
     .cs-checks li { position: relative; padding-left: 28px; color: var(--on-dark-muted); }
     .cs-checks li::before { content: ""; position: absolute; left: 0; top: .35em; width: 16px; height: 9px; border-left: 2.5px solid var(--saffron); border-bottom: 2.5px solid var(--saffron); transform: rotate(-45deg); }
 
-    @media (hover: none) and (pointer: coarse) { .cs-upi-app { display: inline-flex; } }
-    .is-mobile .cs-upi-app { display: inline-flex; }
     @media (max-width: 1080px) { .cs-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cs-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 860px) {
       .cs-hero-grid, .cs-about-grid, .cs-book-grid, .cs-audience { grid-template-columns: 1fr; }
@@ -276,7 +273,7 @@
           <p>No long contracts, no discovery calls about discovery calls.</p>
         </div>
         <ol class="cs-steps">
-          <li><span class="cs-num">1</span><h3>Pay ₹399</h3><p>Scan the QR code or tap through from any UPI app. Done in under a minute.</p></li>
+          <li><span class="cs-num">1</span><h3>Pay ₹399</h3><p>Pay securely through Razorpay with UPI, card or netbanking. Done in under a minute.</p></li>
           <li><span class="cs-num">2</span><h3>Pick Your Slot</h3><p>Choose a time on Kaustubh's live calendar and tell us, in one line, the problem you want solved.</p></li>
           <li><span class="cs-num">3</span><h3>Get to the Root</h3><p>60 minutes on Google Meet going through your numbers, your funnel and your offer. No slides, no fluff.</p></li>
           <li><span class="cs-num">4</span><h3>Act on Your Plan</h3><p>Within 24 hours you get your next three moves in writing, in order of impact.</p></li>
@@ -319,18 +316,21 @@
         </div>
         <div class="cs-book-grid">
           <div class="cs-pay">
-            <p class="cs-step-label">Step 1 · Pay ₹399 by UPI</p>
-            <img class="cs-qr" src="/upi-qr-399.svg" alt="UPI QR code to pay ₹399 to AT Prime Digital Media" width="230" height="230">
-            <p class="cs-upi">UPI ID: <b id="upi-id">9511770648@ybl</b> <button type="button" class="cs-copy" data-copy="9511770648@ybl">Copy</button></p>
-            <p class="cs-payee">Payee: Aayush Anant Thakre (AT Prime Digital Media)</p>
-            <a class="btn btn-dark cs-upi-app" href="upi://pay?pa=9511770648@ybl&amp;pn=Aayush%20Anant%20Thakre&amp;am=399.00&amp;cu=INR&amp;tn=Consulting%20session%20AT%20Prime" data-track="upi_app">Pay with UPI App</a>
-            <p class="cs-small">Scan with GPay, PhonePe, Paytm or any UPI app. After paying, keep the 12-digit UTR / transaction ID handy.</p>
+            <p class="cs-step-label">Step 1 · Pay ₹399 securely</p>
+            <p class="cs-price">₹399<span> / session</span></p>
+            <ul class="cs-paylist">
+              <li>UPI, cards, netbanking and wallets</li>
+              <li>Secured by Razorpay</li>
+              <li>Receipt with your payment ID sent by email</li>
+            </ul>
+            <a class="btn btn-dark btn-lg cs-paybtn" href="https://razorpay.me/@atprimedigitalmedia" target="_blank" rel="noopener" data-track="pay">Pay ₹399 with Razorpay</a>
+            <p class="cs-small">Enter <b>399</b> as the amount on the Razorpay page. Keep the payment ID from your receipt (it starts with <b>pay_</b>).</p>
           </div>
           <div class="cs-slot">
             <p class="cs-step-label">Step 2 · Lock your slot</p>
             <h3>Pick a time on Kaustubh's calendar</h3>
             <ul class="cs-checks">
-              <li>Enter your UTR / transaction ID in the booking form</li>
+              <li>Enter your Razorpay payment ID in the booking form</li>
               <li>Get your Google Meet link and a reminder by email</li>
               <li>We confirm your payment and booking within a few hours</li>
             </ul>
@@ -352,7 +352,7 @@
         <div class="faq-list">
           <details open><summary><h3>What exactly do I get for ₹399?</h3></summary><p>A one-hour, 1-on-1 session with Kaustubh on Google Meet, focused on one problem in your business, plus a written action plan with your next three moves, sent within 24 hours.</p></details>
           <details><summary><h3>What should I prepare?</h3></summary><p>Your rough numbers for the last one to three months: enquiries, sales and ad spend, if any. Don't track them yet? That is often the first thing worth fixing, and we'll start there.</p></details>
-          <details><summary><h3>How do I pay?</h3></summary><p>By UPI. Scan the QR code or use the UPI ID on this page, then enter the UTR / transaction ID in the booking form so we can match your payment.</p></details>
+          <details><summary><h3>How do I pay?</h3></summary><p>Through Razorpay, with UPI, card, netbanking or a wallet. Then enter the payment ID from your Razorpay receipt in the booking form so we can match your payment.</p></details>
           <details><summary><h3>Is this a sales pitch for your agency?</h3></summary><p>No. The hour is about your plan, which you can carry out yourself or with your own team. If you would like AT Prime to run it for you, just ask.</p></details>
           <details><summary><h3>What if one hour isn't enough?</h3></summary><p>Book another session whenever you're ready. Many owners come back after acting on the first plan, to tackle the next problem.</p></details>
           <details><summary><h3>Online or in person? Can I change my slot?</h3></summary><p>Sessions are online on Google Meet; in person in Nagpur on request. To change your slot, use the link in your booking email or message us on WhatsApp.</p></details>
@@ -447,18 +447,9 @@
   <script>
     (function () {
       window.dataLayer = window.dataLayer || [];
-      if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) document.documentElement.classList.add("is-mobile");
-      document.querySelectorAll(".cs-copy").forEach(function (b) {
-        b.addEventListener("click", function () {
-          var text = b.getAttribute("data-copy");
-          function done() { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1800); }
-          if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {}); else done();
-          window.dataLayer.push({ event: "consult_upi_copy" });
-        });
-      });
       document.addEventListener("click", function (e) {
         var a = e.target.closest && e.target.closest("[data-track]");
-        if (a) window.dataLayer.push({ event: a.getAttribute("data-track") === "calendar" ? "consult_book_click" : "consult_upi_app_click", value: 399, currency: "INR" });
+        if (a) window.dataLayer.push({ event: a.getAttribute("data-track") === "calendar" ? "consult_book_click" : "consult_pay_click", value: 399, currency: "INR" });
         var b = e.target.closest && e.target.closest('a[href="#book"]');
         if (b) window.dataLayer.push({ event: "consult_cta_click" });
       }, true);
