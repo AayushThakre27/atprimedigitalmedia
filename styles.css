@@ -535,6 +535,8 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .advisor h4 { margin-top: 26px; font-family: var(--display); font-size: 1.05rem; letter-spacing: -0.02em; color: var(--ink); }
 .adv-awards { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
 .adv-awards li { position: relative; padding-left: 20px; font-size: .92rem; color: var(--muted); }
+.adv-cta { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.adv-cta span { font-size: .9rem; color: var(--muted); }
 .adv-awards li::before { content: ""; position: absolute; left: 0; top: .7em; width: 10px; height: 2px; background: var(--saffron); }
 @media (max-width: 1000px) { .adv-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) { .advisor { grid-template-columns: 1fr; } .adv-card { max-width: 320px; } }
