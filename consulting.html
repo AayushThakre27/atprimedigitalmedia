@@ -67,91 +67,154 @@
   </script>
 
   <style>
-    .cs-hero { position: relative; overflow: hidden; background: var(--teal); color: var(--on-dark); padding: calc(var(--header-h) + clamp(40px, 6vw, 80px)) 0 clamp(56px, 7vw, 96px); }
-    .cs-hero::after { content: ""; position: absolute; right: -18vw; top: -10vw; width: 60vw; height: 60vw; border-radius: 50%; background: radial-gradient(closest-side, rgba(242, 138, 33, .22), rgba(242, 138, 33, 0)); pointer-events: none; }
-    .cs-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
-    .cs-hero-grid > * { min-width: 0; }
-    .cs-hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.7rem); max-width: 19ch; text-wrap: balance; }
-    .cs-hero h1 b { color: var(--saffron); }
-    .cs-hero .lead { margin-top: 22px; color: var(--on-dark-muted); max-width: 52ch; }
-    .cs-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-    .btn-ghost-light { border-color: rgba(255, 246, 238, .55); color: var(--on-dark); background: transparent; }
-    .btn-ghost-light:hover { border-color: var(--on-dark); background: rgba(255, 246, 238, .08); }
-    .cs-hero-note { margin-top: 18px; font-size: .95rem; color: var(--on-dark-muted); }
-    .cs-portrait { justify-self: center; width: 100%; max-width: 400px; border-radius: 24px; overflow: hidden; background: var(--peach); color: var(--ink); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .65); }
+    /* ---------- Consulting page ---------- */
+    .cs-hero { position: relative; overflow: hidden; background: var(--teal); color: var(--on-dark); padding: calc(var(--header-h) + clamp(40px, 6vw, 84px)) 0 clamp(64px, 8vw, 104px); }
+    .cs-hero::after { content: ""; position: absolute; right: -16vw; top: -12vw; width: 62vw; height: 62vw; border-radius: 50%; background: radial-gradient(closest-side, rgba(242, 138, 33, .22), rgba(242, 138, 33, 0)); pointer-events: none; }
+    .cs-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 96px); align-items: center; }
+    .cs-hero h1 { font-size: clamp(2.3rem, 4.8vw, 3.9rem); max-width: 18ch; text-wrap: balance; }
+    .cs-hero h1 b { display: block; color: var(--saffron); }
+    .cs-hero .lead { margin-top: 24px; color: var(--on-dark-muted); max-width: 54ch; }
+    .cs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 32px; }
+    .cs-textlink { font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--saffron); padding-bottom: 2px; }
+    .cs-textlink:hover { color: var(--saffron); }
+    .cs-chips { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 28px; }
+    .cs-chips li { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line-dark); font-size: .9rem; color: var(--on-dark-muted); }
+    .cs-portrait { justify-self: end; width: 100%; max-width: 420px; border-radius: 26px; overflow: hidden; background: var(--peach); color: var(--ink); box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .7); transform: rotate(1.2deg); }
     .cs-portrait img { width: 100%; height: auto; aspect-ratio: 8 / 9; object-fit: cover; object-position: center top; }
-    .cs-portrait figcaption { padding: 16px 22px 20px; border-top: 4px solid var(--saffron); }
-    .cs-portrait b { display: block; font-family: var(--display); font-size: 1.25rem; letter-spacing: -0.02em; }
+    .cs-portrait figcaption { padding: 18px 24px 22px; border-top: 4px solid var(--saffron); display: grid; gap: 2px; }
+    .cs-portrait b { font-family: var(--display); font-size: 1.3rem; letter-spacing: -0.02em; }
     .cs-portrait span { font-size: .92rem; color: var(--muted); }
+    .cs-portrait .cs-badge { margin-top: 10px; justify-self: start; padding: 4px 12px; border-radius: 999px; background: var(--saffron-soft); color: var(--saffron-ink); font-weight: 700; font-size: .82rem; }
 
-    .cs-proof { background: var(--card); border-bottom: 1px solid var(--line); padding-block: clamp(32px, 4vw, 48px); }
-    .cs-proof-title { margin-bottom: 20px; font-family: var(--display); font-weight: 600; font-size: clamp(1.05rem, 1.6vw, 1.2rem); letter-spacing: -0.02em; }
-    .cs-stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
-    .cs-stats b { display: block; font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 2.4vw, 2rem); line-height: 1.1; letter-spacing: -0.03em; color: var(--saffron-deep); }
-    .cs-stats span { display: block; margin-top: 6px; font-size: .88rem; line-height: 1.45; color: var(--muted); }
+    .cs-proof { background: var(--card); border-bottom: 1px solid var(--line); padding-block: clamp(36px, 4.5vw, 56px); }
+    .cs-proof-title { margin-bottom: 24px; font-family: var(--display); font-weight: 300; font-size: clamp(1.15rem, 1.8vw, 1.4rem); letter-spacing: -0.02em; }
+    .cs-proof-title b { font-weight: 600; }
+    .cs-stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; }
+    .cs-stats li { padding-left: 14px; border-left: 2px solid var(--saffron); }
+    .cs-stats b { display: block; font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.05; letter-spacing: -0.03em; color: var(--teal); }
+    .cs-stats span { display: block; margin-top: 6px; font-size: .86rem; line-height: 1.45; color: var(--muted); }
 
-    .cs-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 14px; }
-    .cs-cards li { padding: 22px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
-    .cs-cards q { display: block; font-family: var(--display); font-weight: 600; font-size: 1.02rem; line-height: 1.35; letter-spacing: -0.015em; color: var(--saffron-deep); quotes: "\201C" "\201D"; }
-    .cs-cards h3 { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .82rem; font-family: var(--sans); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-    .cs-cards p { margin-top: 8px; color: var(--muted); font-size: .97rem; }
-    .cs-audience { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
-    .cs-aud { padding: clamp(24px, 3vw, 34px); border-radius: 22px; background: var(--peach-2); }
-    .cs-aud-dark { background: var(--teal); color: var(--on-dark); }
-    .cs-kicker { display: block; font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--saffron-deep); }
-    .cs-aud-dark .cs-kicker { color: var(--saffron); }
-    .cs-aud h3 { margin-top: 10px; font-size: clamp(1.35rem, 2.3vw, 1.7rem); color: inherit; }
-    .cs-aud p { margin-top: 10px; color: var(--muted); }
-    .cs-aud-dark p { color: var(--on-dark-muted); }
+    .cs-problem .z-copy h2, .cs-deliver .z-copy h2, .cs-about .z-copy h2, .cs-method .z-copy h2 { max-width: 16ch; }
+    .cs-leaks { display: grid; gap: 14px; margin-top: 28px; }
+    .cs-leaks li { display: grid; gap: 2px; padding: 14px 18px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+    .cs-leaks b { font-family: var(--display); font-weight: 600; letter-spacing: -0.015em; color: var(--saffron-deep); }
+    .cs-leaks span { color: var(--muted); font-size: .97rem; }
+    .cs-funnel { margin: 0; padding: clamp(22px, 3vw, 34px); border-radius: 24px; background: var(--teal); color: var(--on-dark); box-shadow: 0 40px 80px -45px rgba(15, 58, 64, .8); }
+    .cs-funnel figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-family: var(--display); font-weight: 600; font-size: 1.1rem; }
+    .cs-funnel figcaption span { font-family: var(--sans); font-weight: 600; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--on-dark-muted); }
+    .cs-funnel ol { display: grid; gap: 10px; margin-top: 22px; }
+    .cs-funnel li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+    .f-bar { width: var(--w); min-width: max-content; padding: 11px 14px; border-radius: 10px; background: rgba(255, 246, 238, .1); border-left: 4px solid var(--saffron); font-weight: 700; font-size: .95rem; }
+    .f-end .f-bar { background: var(--saffron); color: var(--ink); border-left-color: var(--saffron-deep); }
+    .f-leak { font-size: .82rem; font-weight: 700; color: #FFB27A; white-space: nowrap; }
+    .f-leak::before { content: "\2198  "; }
+    .cs-funnel-note { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line-dark); color: var(--on-dark-muted); font-size: .95rem; }
 
-    .cs-how { background: var(--card); border-block: 1px solid var(--line); }
-    .cs-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-    .cs-num { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--saffron); font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
-    .cs-steps h3 { margin-top: 16px; font-size: 1.2rem; }
-    .cs-steps p { margin-top: 8px; color: var(--muted); }
+    .cs-method { background: var(--teal); color: var(--on-dark); }
+    .cs-method .lead { color: var(--on-dark-muted); }
+    .cs-method h2 b { color: var(--saffron); }
+    .cs-stages { display: grid; gap: 14px; counter-reset: st; }
+    .cs-stages li { position: relative; padding: 22px 24px 22px 84px; border-radius: 18px; background: rgba(255, 246, 238, .06); border: 1px solid var(--line-dark); }
+    .cs-stages li::before { counter-increment: st; content: counter(st); position: absolute; left: 22px; top: 22px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--saffron); color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 1.15rem; }
+    .cs-min { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--saffron); }
+    .cs-stages h3 { margin-top: 4px; font-size: 1.35rem; color: var(--on-dark); }
+    .cs-stages p { margin-top: 6px; color: var(--on-dark-muted); }
 
-    .cs-about-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
-    .cs-about-grid > * { min-width: 0; }
-    .cs-about h2 { max-width: 20ch; }
-    .cs-about .lead { margin-top: 20px; color: #3E4A4B; }
-    .cs-sub { margin-top: 28px; font-size: 1.05rem; }
-    .cs-path { display: grid; gap: 22px; border-left: 2px solid var(--saffron); padding-left: 24px; }
+    .cs-deliver { background: var(--card); }
+    .cs-ticks { display: grid; gap: 12px; margin-top: 26px; }
+    .cs-ticks li { position: relative; padding-left: 32px; color: var(--muted); }
+    .cs-ticks li b { color: var(--ink); font-weight: 700; }
+    .cs-ticks li::before { content: ""; position: absolute; left: 2px; top: .38em; width: 16px; height: 9px; border-left: 2.5px solid var(--saffron-deep); border-bottom: 2.5px solid var(--saffron-deep); transform: rotate(-45deg); }
+    .cs-ticks-light li { color: var(--on-dark-muted); }
+    .cs-ticks-light li::before { border-color: var(--saffron); }
+    .cs-plan { margin: 0; justify-self: center; width: 100%; max-width: 460px; padding: clamp(24px, 3vw, 34px); border-radius: 18px; background: #fff; border: 1px solid var(--line); box-shadow: 0 40px 70px -40px rgba(22, 40, 44, .45); transform: rotate(-1.5deg); }
+    .cs-plan-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; margin-bottom: 6px; border-bottom: 2px solid var(--saffron); font-family: var(--display); font-weight: 700; font-size: 1.2rem; }
+    .cs-plan-head small { font-family: var(--sans); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .cs-plan-k { margin-top: 14px; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--saffron-deep); }
+    .cs-plan-v { margin-top: 4px; font-weight: 600; }
+    .cs-plan-metric { display: inline-block; padding: 4px 10px; border-radius: 8px; background: var(--peach-2); }
+    .cs-plan-moves { display: grid; gap: 8px; margin-top: 6px; counter-reset: mv; }
+    .cs-plan-moves li { position: relative; padding-left: 30px; font-size: .97rem; }
+    .cs-plan-moves li::before { counter-increment: mv; content: counter(mv); position: absolute; left: 0; top: 1px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 6px; background: var(--teal); color: var(--on-dark); font-size: .75rem; font-weight: 700; }
+
+    .cs-fit-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
+    .cs-fit-yes, .cs-fit-no { padding: clamp(24px, 3vw, 34px); border-radius: 22px; }
+    .cs-fit-yes { background: var(--card); border: 2px solid var(--saffron); }
+    .cs-fit-no { background: var(--peach-2); }
+    .cs-fit-grid h3 { font-size: 1.3rem; }
+    .cs-fit-grid ul { display: grid; gap: 12px; margin-top: 16px; }
+    .cs-fit-grid li { position: relative; padding-left: 30px; color: var(--muted); }
+    .cs-fit-yes li::before { content: "\2713"; position: absolute; left: 0; color: var(--leaf); font-weight: 700; }
+    .cs-fit-no li::before { content: "\2715"; position: absolute; left: 2px; color: #B42318; font-weight: 700; }
+    .cs-fit-no a { color: var(--ink); text-decoration-color: var(--saffron); text-underline-offset: 3px; }
+    .cs-mba { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 20px 40px; flex-wrap: wrap; padding: clamp(22px, 3vw, 32px); border-radius: 22px; background: var(--teal); color: var(--on-dark); }
+    .cs-mba > div { flex: 1 1 460px; }
+    .cs-kicker { display: block; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--saffron); }
+    .cs-mba h3 { margin-top: 8px; font-size: clamp(1.25rem, 2vw, 1.5rem); color: var(--on-dark); }
+    .cs-mba p { margin-top: 8px; color: var(--on-dark-muted); max-width: 64ch; }
+    .cs-mba .btn { background: var(--saffron); color: var(--ink); }
+
+    .cs-about { background: var(--peach-2); }
+    .cs-about-row { align-items: start; }
+    .cs-about .adv-awards { margin-top: 24px; }
+    .cs-path { display: grid; gap: 18px; padding: clamp(24px, 3vw, 34px) clamp(24px, 3vw, 34px) clamp(24px, 3vw, 34px) 58px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); position: relative; }
+    .cs-path::before { content: ""; position: absolute; left: 33px; top: 40px; bottom: 40px; width: 2px; background: var(--saffron-soft); }
     .cs-path li { position: relative; }
-    .cs-path li::before { content: ""; position: absolute; left: -32px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--card); border: 2px solid var(--saffron); }
-    .cs-path li:first-child::before { background: var(--saffron); }
-    .cs-path .fp-year { font-size: .85rem; font-weight: 700; color: var(--saffron-deep); }
-    .cs-path h3 { margin-top: 4px; font-size: 1.1rem; }
-    .cs-path p { margin-top: 2px; color: var(--muted); font-size: .95rem; }
+    .cs-path li::before { content: ""; position: absolute; left: -31px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--card); border: 2px solid var(--saffron); }
+    .cs-path li:first-child::before { background: var(--saffron); box-shadow: 0 0 0 5px rgba(242, 138, 33, .22); }
+    .cs-path .fp-year { font-size: .82rem; font-weight: 700; color: var(--saffron-deep); }
+    .cs-path h3 { margin-top: 2px; font-size: 1.05rem; line-height: 1.3; }
+    .cs-path p { margin-top: 2px; color: var(--muted); font-size: .93rem; }
 
-    .cs-book { background: var(--peach-2); }
-    .cs-book-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; }
-    .cs-pay, .cs-slot { border-radius: 22px; padding: clamp(24px, 3vw, 36px); }
-    .cs-pay { background: var(--card); border: 2px solid var(--saffron); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
-    .cs-slot { background: var(--teal); color: var(--on-dark); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-    .cs-step-label { font-size: .85rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--saffron-deep); }
-    .cs-slot .cs-step-label { color: var(--saffron); }
-    .cs-price { font-family: var(--display); font-weight: 700; font-size: clamp(2.6rem, 5vw, 3.4rem); line-height: 1; letter-spacing: -0.04em; }
-    .cs-price span { font-size: 1.05rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
-    .cs-paylist { display: grid; gap: 8px; color: var(--muted); }
-    .cs-paylist li::before { content: "\2713"; margin-right: 8px; color: var(--saffron-deep); font-weight: 700; }
-    .cs-paybtn { width: 100%; }
-    .cs-small { font-size: .9rem; color: var(--muted); }
+    .cs-book { background: var(--teal); color: var(--on-dark); }
+    .cs-book-head { text-align: center; margin-inline: auto; }
+    .cs-book-head p { margin-inline: auto; color: var(--on-dark-muted); }
+    .cs-book-head h2 b { color: var(--saffron); }
+    .cs-book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 980px; margin-inline: auto; }
+    .cs-pay, .cs-slot { border-radius: 24px; padding: clamp(26px, 3.4vw, 40px); display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+    .cs-pay { background: var(--card); color: var(--ink); box-shadow: 0 0 0 4px var(--saffron); }
+    .cs-slot { background: rgba(255, 246, 238, .06); border: 1px solid var(--line-dark); }
+    .cs-step { display: flex; align-items: center; gap: 10px; font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--saffron-deep); }
+    .cs-slot .cs-step { color: var(--saffron); }
+    .cs-step span { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--saffron); color: var(--ink); letter-spacing: 0; }
+    .cs-price { font-family: var(--display); font-weight: 700; font-size: clamp(2.8rem, 5vw, 3.6rem); line-height: 1; letter-spacing: -0.04em; }
+    .cs-price span { font-size: 1rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+    .cs-inc { display: grid; gap: 10px; }
+    .cs-inc li { position: relative; padding-left: 28px; color: var(--muted); }
+    .cs-inc li::before { content: "\2713"; position: absolute; left: 0; color: var(--saffron-deep); font-weight: 700; }
+    .cs-slot h3 { font-size: clamp(1.45rem, 2.4vw, 1.85rem); color: var(--on-dark); }
+    .cs-slot .cs-ticks { margin-top: 0; }
+    .cs-wide { width: 100%; margin-top: auto; }
+    .btn-light { background: var(--on-dark); color: var(--teal); }
+    .btn-light:hover { background: #fff; transform: translateY(-1px); }
+    .cs-small { font-size: .88rem; color: var(--muted); }
     .cs-slot .cs-small { color: var(--on-dark-muted); }
     .cs-slot .cs-small a { color: var(--on-dark); text-decoration-color: var(--saffron); text-underline-offset: 3px; }
-    .cs-slot h3 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); color: var(--on-dark); }
-    .cs-checks { display: grid; gap: 10px; margin-block: 4px 10px; }
-    .cs-checks li { position: relative; padding-left: 28px; color: var(--on-dark-muted); }
-    .cs-checks li::before { content: ""; position: absolute; left: 0; top: .35em; width: 16px; height: 9px; border-left: 2.5px solid var(--saffron); border-bottom: 2.5px solid var(--saffron); transform: rotate(-45deg); }
 
-    @media (max-width: 1080px) { .cs-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cs-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 860px) {
-      .cs-hero-grid, .cs-about-grid, .cs-book-grid, .cs-audience { grid-template-columns: 1fr; }
-      .cs-portrait { max-width: 340px; }
+    .cs-final { background: radial-gradient(120% 140% at 80% 20%, #F59A3E 0%, var(--saffron) 45%, #E97B16 100%); padding-block: clamp(64px, 8vw, 104px); }
+    .cs-final-inner { display: flex; justify-content: space-between; align-items: center; gap: 28px 48px; flex-wrap: wrap; }
+    .cs-final h2 { font-size: clamp(2rem, 4vw, 3.1rem); max-width: 20ch; }
+    .cs-final-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .cs-final .btn { background: var(--teal); color: var(--on-dark); }
+    .cs-final .btn:hover { background: var(--teal-2); }
+    .cs-final .cs-textlink { border-bottom-color: var(--teal); }
+    .cs-final .cs-textlink:hover { color: var(--teal); }
+
+    @media (max-width: 1080px) { .cs-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 960px) {
+      .cs-hero-grid, .cs-book-grid, .cs-fit-grid { grid-template-columns: 1fr; }
+      .cs-portrait { justify-self: center; max-width: 360px; transform: none; }
+      .cs-plan { transform: none; }
+      .cs-problem .z-copy h2, .cs-deliver .z-copy h2, .cs-about .z-copy h2, .cs-method .z-copy h2 { max-width: none; }
     }
     @media (max-width: 600px) {
-      .cs-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .cs-steps { grid-template-columns: 1fr; }
-      .cs-actions .btn, .cs-slot .btn { flex: 1 1 100%; width: 100%; }
+      .cs-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+      .cs-actions .btn, .cs-final .btn, .cs-mba .btn { width: 100%; }
+      .cs-final-actions { width: 100%; }
+      .cs-stages li { padding: 72px 20px 20px; }
+      .cs-funnel li { grid-template-columns: 1fr; gap: 4px; }
+      .f-bar { min-width: 0; width: max(var(--w), 9.5em); white-space: nowrap; }
+      .mobile-bar .mb-book { background: var(--saffron); color: var(--ink); }
     }
   </style>
 </head>
@@ -191,7 +254,7 @@
           </li>
           <li><a href="/#faq">FAQ</a></li>
         </ul>
-        <a href="#book" class="btn btn-dark nav-cta">Book a Session</a>
+        <a href="#book" class="btn btn-dark nav-cta">Book My Session</a>
       </nav>
 
       <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span><span></span></button>
@@ -200,22 +263,30 @@
 
   <main id="main">
 
-    <!-- ============ 1. HERO ============ -->
+    <!-- ============ 1. HERO · Z: promise left, mentor right ============ -->
     <section class="cs-hero" aria-labelledby="cs-title">
       <div class="container cs-hero-grid">
         <div class="cs-hero-copy">
-          <span class="eyebrow-tag eyebrow-dark">1-on-1 Growth Mentoring · IIM Bangalore</span>
+          <span class="eyebrow-tag eyebrow-dark">1-on-1 Growth Session · IIM Bangalore Mentor</span>
           <h1 id="cs-title">Your Business Isn't Short of Customers. <b>It's Leaking Them.</b></h1>
-          <p class="lead">Enquiries that go cold. Ads that bring browsers, not buyers. An offer customers compare only on price. In one focused hour, Kaustubh Gomase, the strategist behind ₹50 Cr in sales, finds where your money is slipping out and hands you a written plan to stop it.</p>
+          <p class="lead">Cold enquiries, junk leads, buyers who haggle on price. In one hour, Kaustubh Gomase, the strategist behind ₹50 Cr in client sales, finds exactly where your money slips out and hands you a written plan to plug it.</p>
           <div class="cs-actions">
-            <a href="#book" class="btn btn-saffron btn-lg">Find My Leak · ₹399</a>
-            <a href="#problems" class="btn btn-ghost-light btn-lg">What We Can Fix</a>
+            <a href="#book" class="btn btn-saffron btn-lg">Book My Session · ₹399</a>
+            <a href="#method" class="cs-textlink">See what happens in the hour</a>
           </div>
-          <p class="cs-hero-note">60 minutes on Google Meet · Written action plan within 24 hours · ₹399 per session</p>
+          <ul class="cs-chips" aria-label="Session details">
+            <li>60 min on Google Meet</li>
+            <li>Written plan in 24 hours</li>
+            <li>Pay securely via Razorpay</li>
+          </ul>
         </div>
         <figure class="cs-portrait">
           <img src="/kaustubh-gomase.jpg" alt="Kaustubh Gomase, Strategy Advisor at AT Prime Digital Media" width="560" height="630" fetchpriority="high">
-          <figcaption><b>Kaustubh Gomase</b><span>Strategy Advisor, AT Prime · MBA, IIM Bangalore</span></figcaption>
+          <figcaption>
+            <b>Kaustubh Gomase</b>
+            <span>Strategy Advisor, AT Prime · MBA, IIM Bangalore</span>
+            <span class="cs-badge">42 months fixing funnels for real brands</span>
+          </figcaption>
         </figure>
       </div>
     </section>
@@ -223,72 +294,137 @@
     <!-- ============ 2. PROOF ============ -->
     <section class="cs-proof" aria-labelledby="proof-title">
       <div class="container">
-        <p class="cs-proof-title" id="proof-title">Not theory. Results from 42 months of running real campaigns for real brands.</p>
+        <p class="cs-proof-title" id="proof-title">Real results across <b>real estate, SaaS, solar, B2B and healthcare</b></p>
         <ul class="cs-stats">
           <li><b>₹50 Cr</b><span>In sales from a go-to-market plan and OEM ad optimisation</span></li>
-          <li><b>₹65L+</b><span>Sales pipeline built from 50+ LinkedIn InMail campaigns</span></li>
+          <li><b>₹65L+</b><span>Sales pipeline from 50+ LinkedIn InMail campaigns</span></li>
           <li><b>70%</b><span>Lower cost per lead than the industry average</span></li>
-          <li><b>460+</b><span>SaaS leads, with 67% actually showing up for the demo</span></li>
-          <li><b>60+</b><span>Real estate bookings after a 3.2X jump in click-through rate</span></li>
-          <li><b>600+</b><span>Leads for a solar EPC firm, doubling every rupee of ad spend</span></li>
+          <li><b>67%</b><span>Demo show-up rate across 460+ SaaS leads</span></li>
+          <li><b>3.2X</b><span>Higher click-through, leading to 60+ real estate bookings</span></li>
+          <li><b>600+</b><span>Solar EPC leads at 2X return on ad spend</span></li>
         </ul>
       </div>
     </section>
 
-    <!-- ============ 3. PROBLEMS ============ -->
-    <section class="section cs-help" id="problems" aria-labelledby="help-title">
-      <div class="container">
-        <div class="z-head">
-          <h2 id="help-title">Five Problems That Quietly <b>Cap Your Revenue</b></h2>
-          <p>Each session tackles one of them, properly. Start with the one that's costing you the most.</p>
+    <!-- ============ 3. PROBLEM · Z: visual left, copy right ============ -->
+    <section class="section cs-problem" aria-labelledby="problem-title">
+      <div class="container z-row z-row-rev">
+        <div class="z-copy">
+          <span class="eyebrow-tag">The Real Problem</span>
+          <h2 id="problem-title">You Don't Need More Leads. <b>You Need to Stop Losing Them.</b></h2>
+          <p class="lead">Most owners respond to slow sales the same way: spend more on ads. But if your funnel leaks, more traffic just means more money poured through the same holes.</p>
+          <ul class="cs-leaks">
+            <li><b>“The leads are junk.”</b><span>Ads are reaching people who were never going to buy.</span></li>
+            <li><b>“They enquire, then vanish.”</b><span>Replies come too late, or there's no follow-up at all.</span></li>
+            <li><b>“We're too expensive, apparently.”</b><span>Your offer gives buyers nothing to compare except price.</span></li>
+            <li><b>“We don't know what's working.”</b><span>No numbers, so every decision is a guess.</span></li>
+          </ul>
         </div>
-        <ul class="cs-cards">
-          <li><q>We run ads, but the leads are junk.</q><h3>Leads and Cost per Lead</h3><p>See which ads, keywords and pages bring buyers and which bring browsers, then stop paying for the second kind.</p></li>
-          <li><q>Customers say we're too expensive.</q><h3>Positioning and Offer</h3><p>When buyers compare you only on price, the offer is the problem. Reshape what you sell and how you say it.</p></li>
-          <li><q>Enquiries come in, then go silent.</q><h3>Sales Follow-Up</h3><p>A follow-up rhythm across calls, WhatsApp and email that turns "just checking" into visits and paid orders.</p></li>
-          <li><q>We're launching. Where do we even start?</q><h3>Go-to-Market Plan</h3><p>Who to sell to first, which channel to test, what to spend, and the number that tells you it's working.</p></li>
-          <li><q>My IIM interview is coming up.</q><h3>B-School Interviews</h3><p>Face the hard questions in a mock interview first, with blunt feedback on every answer.</p></li>
-        </ul>
-
-        <div class="cs-audience">
-          <article class="cs-aud cs-aud-dark">
-            <span class="cs-kicker">For Business Owners</span>
-            <h3>You've tried spending more. Try thinking sharper.</h3>
-            <p>Founders, shop and clinic owners, builders, B2B and SaaS teams. Bring your numbers, even rough ones. You'll leave knowing exactly where the next rupee should go, and where it shouldn't.</p>
-          </article>
-          <article class="cs-aud">
-            <span class="cs-kicker">For MBA Aspirants</span>
-            <h3>Walk into the interview room having already been grilled.</h3>
-            <p>Mock interviews and profile reviews from a current IIM Bangalore student. 55+ prep sessions with 45+ aspirants, rated 9.95 out of 10, and more than half came back for another.</p>
-          </article>
-        </div>
+        <figure class="cs-funnel" aria-label="Illustration: how a funnel leaks customers at each stage">
+          <figcaption>Where a typical funnel leaks <span>Illustration</span></figcaption>
+          <ol>
+            <li style="--w:100%"><span class="f-bar">100 see your ad</span><span class="f-leak">Wrong audience</span></li>
+            <li style="--w:78%"><span class="f-bar">40 click</span><span class="f-leak">Weak landing page</span></li>
+            <li style="--w:58%"><span class="f-bar">12 enquire</span><span class="f-leak">Slow reply</span></li>
+            <li style="--w:40%"><span class="f-bar">5 talk to sales</span><span class="f-leak">Price objection</span></li>
+            <li style="--w:24%" class="f-end"><span class="f-bar">1 buys</span></li>
+          </ol>
+          <p class="cs-funnel-note">Fix the biggest leak first and every rupee you already spend works harder.</p>
+        </figure>
       </div>
     </section>
 
-    <!-- ============ 4. HOW IT WORKS ============ -->
-    <section class="section cs-how" id="how" aria-labelledby="how-title">
-      <div class="container">
-        <div class="z-head">
-          <h2 id="how-title">One Hour Today. <b>A Clear Plan by Tomorrow.</b></h2>
-          <p>No long contracts, no discovery calls about discovery calls.</p>
+    <!-- ============ 4. METHOD · Z: copy left, framework right ============ -->
+    <section class="section cs-method" id="method" aria-labelledby="method-title">
+      <div class="container z-row">
+        <div class="z-copy">
+          <span class="eyebrow-tag eyebrow-dark">The Method</span>
+          <h2 id="method-title">The 60-Minute <b>Leak Audit</b></h2>
+          <p class="lead">Not a pep talk and not a sales pitch. A structured hour built on the same process Kaustubh used to run growth for client teams at Amura Marketing Technologies and K2V2 Technologies.</p>
+          <a href="#book" class="btn btn-saffron btn-lg">Book My Leak Audit · ₹399</a>
         </div>
-        <ol class="cs-steps">
-          <li><span class="cs-num">1</span><h3>Pay ₹399</h3><p>Pay securely through Razorpay with UPI, card or netbanking. Done in under a minute.</p></li>
-          <li><span class="cs-num">2</span><h3>Pick Your Slot</h3><p>Choose a time on Kaustubh's live calendar and tell us, in one line, the problem you want solved.</p></li>
-          <li><span class="cs-num">3</span><h3>Get to the Root</h3><p>60 minutes on Google Meet going through your numbers, your funnel and your offer. No slides, no fluff.</p></li>
-          <li><span class="cs-num">4</span><h3>Act on Your Plan</h3><p>Within 24 hours you get your next three moves in writing, in order of impact.</p></li>
+        <ol class="cs-stages">
+          <li><span class="cs-min">Min 0 – 20</span><h3>Diagnose</h3><p>Walk through your numbers, from ad spend to enquiries to sales, and map where customers drop off.</p></li>
+          <li><span class="cs-min">Min 20 – 40</span><h3>Prioritise</h3><p>Rank every leak by how much money it costs you, and pick the one worth fixing first.</p></li>
+          <li><span class="cs-min">Min 40 – 60</span><h3>Prescribe</h3><p>Agree your next three moves: what to change, what to stop paying for, and what to measure.</p></li>
         </ol>
       </div>
     </section>
 
-    <!-- ============ 5. ABOUT ============ -->
+    <!-- ============ 5. DELIVERABLE · Z: plan left, copy right ============ -->
+    <section class="section cs-deliver" aria-labelledby="deliver-title">
+      <div class="container z-row z-row-rev">
+        <div class="z-copy">
+          <span class="eyebrow-tag">What You Leave With</span>
+          <h2 id="deliver-title">You Walk Away With a Plan, <b>Not Just Advice</b></h2>
+          <p class="lead">Within 24 hours of your session, a written action plan lands in your inbox, ready for you or your team to act on that same week.</p>
+          <ul class="cs-ticks">
+            <li><b>Your biggest leak, named,</b> with the numbers behind it</li>
+            <li><b>Your next three moves,</b> ranked by impact</li>
+            <li><b>What to stop spending on,</b> starting today</li>
+            <li><b>The one number to track</b> every week from now on</li>
+          </ul>
+        </div>
+        <figure class="cs-plan" aria-label="Sample of the written action plan">
+          <div class="cs-plan-head"><span>Action Plan</span><small>Sample</small></div>
+          <p class="cs-plan-k">Biggest leak</p>
+          <p class="cs-plan-v">Enquiries wait 6+ hours for a first reply, so most go cold.</p>
+          <p class="cs-plan-k">Next three moves</p>
+          <ol class="cs-plan-moves">
+            <li>Auto-reply on WhatsApp within 5 minutes of every enquiry</li>
+            <li>Pause the two ad sets bringing the cheapest, lowest-quality leads</li>
+            <li>Add a clear starting price to the landing page</li>
+          </ol>
+          <p class="cs-plan-k">Track weekly</p>
+          <p class="cs-plan-v cs-plan-metric">Enquiry → site visit rate</p>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 6. FIT ============ -->
+    <section class="section cs-fit" aria-labelledby="fit-title">
+      <div class="container">
+        <div class="z-head">
+          <h2 id="fit-title">Is This Hour <b>Right for You?</b></h2>
+          <p>Honest answer up front, so neither of us wastes an hour.</p>
+        </div>
+        <div class="cs-fit-grid">
+          <div class="cs-fit-yes">
+            <h3>Book it if you…</h3>
+            <ul>
+              <li>Run a business that already gets some enquiries, but not enough sales</li>
+              <li>Spend on Google or Meta ads and can't tell what's working</li>
+              <li>Are launching an offer and want a go-to-market plan before you spend</li>
+              <li>Want a sharp outside view from someone who has done it at scale</li>
+            </ul>
+          </div>
+          <div class="cs-fit-no">
+            <h3>Skip it if you…</h3>
+            <ul>
+              <li>Want someone to run your ads for you (that's <a href="/#services">our agency service</a>)</li>
+              <li>Are looking for a guaranteed overnight result</li>
+              <li>Aren't ready to share any of your numbers</li>
+            </ul>
+          </div>
+        </div>
+        <aside class="cs-mba" aria-labelledby="mba-title">
+          <div>
+            <span class="cs-kicker">Also for MBA aspirants</span>
+            <h3 id="mba-title">Walk into your IIM interview having already been grilled.</h3>
+            <p>Mock interviews and profile reviews from a current IIM Bangalore student. 55+ prep sessions with 45+ aspirants, rated 9.95 out of 10, and more than half came back for another.</p>
+          </div>
+          <a href="#book" class="btn btn-dark">Book a Mock Interview · ₹399</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 7. ABOUT · Z: copy left, track record right ============ -->
     <section class="section cs-about" aria-labelledby="about-title">
-      <div class="container cs-about-grid">
-        <div>
-          <span class="eyebrow-tag">Your Mentor · Kaustubh Gomase</span>
-          <h2 id="about-title">He's Fixed These Problems for Big Brands. <b>Now It's Your Turn.</b></h2>
-          <p class="lead">Before IIM Bangalore, Kaustubh spent 42 months on the agency front line at Amura Marketing Technologies and K2V2 Technologies, leading client teams across real estate, B2B, SaaS, healthcare and solar. He rebuilt go-to-market plans that drove ₹50 Cr in sales, turned cold LinkedIn outreach into a ₹65L+ pipeline and cut cost per lead to 70% below the industry average. Today he is AT Prime's strategy advisor, and he brings that same playbook to your business, one hour at a time.</p>
-          <h3 class="cs-sub">Recognition</h3>
+      <div class="container z-row cs-about-row">
+        <div class="z-copy">
+          <span class="eyebrow-tag">Your Mentor</span>
+          <h2 id="about-title">The Strategist Behind ₹50 Cr in Sales. <b>Now in Your Corner.</b></h2>
+          <p class="lead">Before IIM Bangalore, Kaustubh spent 42 months on the agency front line, leading client teams across real estate, B2B, SaaS, healthcare and solar. He has rebuilt go-to-market plans, turned cold LinkedIn outreach into a ₹65L+ pipeline and cut cost per lead to 70% below the industry average. Today he is AT Prime's strategy advisor.</p>
           <ul class="adv-awards">
             <li>Campus Winner, Sun Pharma SUN PRISM, IIM Bangalore (3,696+ entries)</li>
             <li>National Semi-Finalist, Tata Imagination Challenge 2025 (34,680+ contenders)</li>
@@ -297,65 +433,76 @@
           </ul>
         </div>
         <ol class="cs-path" aria-label="Kaustubh Gomase's education and experience">
-          <li><span class="fp-year">2025 to 2027</span><h3>MBA (PGP), IIM Bangalore</h3><p>Student exchange at Maastricht University, Netherlands, 2026</p></li>
-          <li><span class="fp-year">2024 to 2025</span><h3>Team Lead</h3><p>Amura Marketing Technologies, Pune · 13+ client projects, 10 teams</p></li>
-          <li><span class="fp-year">2021 to 2023</span><h3>Senior Account Manager</h3><p>K2V2 Technologies · 44+ projects, real estate and B2B</p></li>
-          <li><span class="fp-year">2020 to 2021</span><h3>Marketing Executive</h3><p>Amura Marketing Technologies, Pune · 100% client retention</p></li>
-          <li><span class="fp-year">2016 to 2020</span><h3>B.Tech, College of Engineering Pune</h3><p>Plus a minor in business finance</p></li>
+          <li><span class="fp-year">2025 to 2027</span><h3>MBA (PGP), IIM Bangalore</h3><p>Student exchange, Maastricht University, Netherlands</p></li>
+          <li><span class="fp-year">2024 to 2025</span><h3>Team Lead, Amura Marketing Technologies</h3><p>13+ client projects across 10 teams</p></li>
+          <li><span class="fp-year">2021 to 2023</span><h3>Senior Account Manager, K2V2 Technologies</h3><p>44+ projects in real estate and B2B</p></li>
+          <li><span class="fp-year">2020 to 2021</span><h3>Marketing Executive, Amura Marketing Technologies</h3><p>10+ key accounts, 100% client retention</p></li>
+          <li><span class="fp-year">2016 to 2020</span><h3>B.Tech, College of Engineering Pune</h3><p>With a minor in business finance</p></li>
         </ol>
       </div>
     </section>
 
-    <!-- ============ 6. PRICE + BOOKING ============ -->
+    <!-- ============ 8. BOOK ============ -->
     <section class="section cs-book" id="book" aria-labelledby="book-title">
       <div class="container">
-        <div class="z-head">
-          <span class="eyebrow-tag">₹399 per session</span>
-          <h2 id="book-title">Your Next Big Move Is <b>₹399 Away</b></h2>
-          <p>Less than most businesses spend on ads in a day. One hour, one problem, one written plan you can act on this week. The same price for your first session and every one after.</p>
+        <div class="z-head cs-book-head">
+          <span class="eyebrow-tag eyebrow-dark">₹399 · same price for every session</span>
+          <h2 id="book-title">Reserve Your Hour in <b>Under Two Minutes</b></h2>
+          <p>Pay, pick a time, and you're done. Most owners spend more than ₹399 on ads before lunch.</p>
         </div>
         <div class="cs-book-grid">
           <div class="cs-pay">
-            <p class="cs-step-label">Step 1 · Pay ₹399 securely</p>
-            <p class="cs-price">₹399<span> / session</span></p>
-            <ul class="cs-paylist">
+            <p class="cs-step"><span>1</span>Pay securely</p>
+            <p class="cs-price">₹399<span> / one-hour session</span></p>
+            <ul class="cs-inc">
+              <li>60-minute 1-on-1 Leak Audit on Google Meet</li>
+              <li>Written action plan within 24 hours</li>
               <li>UPI, cards, netbanking and wallets</li>
-              <li>Secured by Razorpay</li>
-              <li>Receipt with your payment ID sent by email</li>
             </ul>
-            <a class="btn btn-dark btn-lg cs-paybtn" href="https://razorpay.me/@atprimedigitalmedia" target="_blank" rel="noopener" data-track="pay">Pay ₹399 with Razorpay</a>
-            <p class="cs-small">Enter <b>399</b> as the amount on the Razorpay page. Keep the payment ID from your receipt (it starts with <b>pay_</b>).</p>
+            <a class="btn btn-saffron btn-lg cs-wide" href="https://razorpay.me/@atprimedigitalmedia" target="_blank" rel="noopener" data-track="pay">Pay ₹399 &amp; Reserve My Hour</a>
+            <p class="cs-small">Secured by Razorpay. Enter <b>399</b> as the amount and keep the payment ID from your receipt.</p>
           </div>
           <div class="cs-slot">
-            <p class="cs-step-label">Step 2 · Lock your slot</p>
-            <h3>Pick a time on Kaustubh's calendar</h3>
-            <ul class="cs-checks">
-              <li>Enter your Razorpay payment ID in the booking form</li>
-              <li>Get your Google Meet link and a reminder by email</li>
-              <li>We confirm your payment and booking within a few hours</li>
+            <p class="cs-step"><span>2</span>Choose your time</p>
+            <h3>Pick a slot on Kaustubh's calendar</h3>
+            <ul class="cs-ticks cs-ticks-light">
+              <li>Add your Razorpay payment ID in the booking form</li>
+              <li>Google Meet link and reminder sent to your email</li>
+              <li>Need a different time? Message us on WhatsApp</li>
             </ul>
-            <a class="btn btn-saffron btn-lg" href="https://calendar.app.google/ZzW7n8G7W3ytN5AE6" target="_blank" rel="noopener" data-track="calendar">I've Paid · Lock My Slot</a>
-            <p class="cs-small">Not sure yet? <a href="https://wa.me/918983390648?text=Hi%20AT%20Prime%2C%20I%20have%20a%20question%20about%20a%20consulting%20session%20with%20Kaustubh." target="_blank" rel="noopener">Ask us anything on WhatsApp</a> before you book.</p>
+            <a class="btn btn-light btn-lg cs-wide" href="https://calendar.app.google/ZzW7n8G7W3ytN5AE6" target="_blank" rel="noopener" data-track="calendar">Paid? Choose My Time Slot</a>
+            <p class="cs-small">Not sure yet? <a href="https://wa.me/918983390648?text=Hi%20AT%20Prime%2C%20I%20have%20a%20question%20about%20a%20session%20with%20Kaustubh." target="_blank" rel="noopener">Ask us on WhatsApp</a> first.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ 7. FAQ ============ -->
+    <!-- ============ 9. FAQ ============ -->
     <section class="section faq" id="faq" aria-labelledby="faq-title">
       <div class="container faq-grid">
         <div class="faq-intro">
-          <h2 id="faq-title">Before You <b>Book</b></h2>
-          <p class="body-muted">Still have a question?</p>
+          <h2 id="faq-title">Questions Owners Ask <b>Before Booking</b></h2>
+          <p class="body-muted">Something else on your mind?</p>
           <a href="https://wa.me/918983390648?text=Hi%20AT%20Prime%2C%20I%20have%20a%20question%20about%20consulting." class="text-link" target="_blank" rel="noopener">Ask Us on WhatsApp</a>
         </div>
         <div class="faq-list">
-          <details open><summary><h3>What exactly do I get for ₹399?</h3></summary><p>A one-hour, 1-on-1 session with Kaustubh on Google Meet, focused on one problem in your business, plus a written action plan with your next three moves, sent within 24 hours.</p></details>
-          <details><summary><h3>What should I prepare?</h3></summary><p>Your rough numbers for the last one to three months: enquiries, sales and ad spend, if any. Don't track them yet? That is often the first thing worth fixing, and we'll start there.</p></details>
-          <details><summary><h3>How do I pay?</h3></summary><p>Through Razorpay, with UPI, card, netbanking or a wallet. Then enter the payment ID from your Razorpay receipt in the booking form so we can match your payment.</p></details>
-          <details><summary><h3>Is this a sales pitch for your agency?</h3></summary><p>No. The hour is about your plan, which you can carry out yourself or with your own team. If you would like AT Prime to run it for you, just ask.</p></details>
-          <details><summary><h3>What if one hour isn't enough?</h3></summary><p>Book another session whenever you're ready. Many owners come back after acting on the first plan, to tackle the next problem.</p></details>
-          <details><summary><h3>Online or in person? Can I change my slot?</h3></summary><p>Sessions are online on Google Meet; in person in Nagpur on request. To change your slot, use the link in your booking email or message us on WhatsApp.</p></details>
+          <details open><summary><h3>What exactly do I get for ₹399?</h3></summary><p>A one-hour, 1-on-1 Leak Audit with Kaustubh on Google Meet, focused on one problem in your business, plus a written action plan with your next three moves, sent within 24 hours.</p></details>
+          <details><summary><h3>What should I prepare?</h3></summary><p>Rough numbers for the last one to three months: enquiries, sales and ad spend, if any. Don't track them yet? That is often the first leak worth fixing, and we'll start there.</p></details>
+          <details><summary><h3>My business is small. Is this still useful?</h3></summary><p>Yes. Leaks cost small businesses the most, because every lost customer hurts. The plan is built around your size and budget, not a big-company playbook.</p></details>
+          <details><summary><h3>Is this a sales pitch for your agency?</h3></summary><p>No. The hour is about your plan, which you can carry out yourself or with your own team. If you'd like AT Prime to run it for you, just ask.</p></details>
+          <details><summary><h3>How do I pay, and how is my slot confirmed?</h3></summary><p>Pay through Razorpay with UPI, card, netbanking or a wallet, then pick a slot and add your payment ID in the booking form. We confirm your payment and booking within a few hours.</p></details>
+          <details><summary><h3>What if one hour isn't enough?</h3></summary><p>Book another session whenever you're ready. Many owners act on the first plan, then come back to tackle the next leak.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 10. FINAL CTA ============ -->
+    <section class="cs-final" aria-labelledby="final-title">
+      <div class="container cs-final-inner">
+        <h2 id="final-title">Every Month the Leak Stays Open <b>Costs More Than ₹399.</b></h2>
+        <div class="cs-final-actions">
+          <a href="#book" class="btn btn-saffron btn-lg">Book My Session · ₹399</a>
+          <a href="https://wa.me/918983390648?text=Hi%20AT%20Prime%2C%20I%27d%20like%20to%20know%20more%20about%20a%20session%20with%20Kaustubh." class="cs-textlink" target="_blank" rel="noopener">Or ask a question on WhatsApp</a>
         </div>
       </div>
     </section>
@@ -365,7 +512,6 @@
   <footer class="site-footer">
     <div class="container footer-top">
       <p class="footer-motto">AI at AT. Marketing Engineered.<span>Nagpur to World | DM to Go Prime</span></p>
-      <a href="#book" class="btn btn-saffron btn-lg">Find My Leak · ₹399</a>
     </div>
     <div class="container footer-grid">
       <div class="footer-brand">
@@ -432,7 +578,7 @@
   </footer>
 
   <div class="mobile-bar" aria-label="Quick contact">
-    <a href="tel:+919511770648" class="mb-call">Call Now</a>
+    <a href="#book" class="mb-book">Book · ₹399</a>
     <a href="https://wa.me/918983390648?text=Hi%20AT%20Prime%2C%20I%27d%20like%20to%20book%20a%20consulting%20session%20with%20Kaustubh." target="_blank" rel="noopener" class="mb-wa">WhatsApp Us</a>
   </div>
 
