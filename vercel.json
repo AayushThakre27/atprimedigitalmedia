@@ -47,6 +47,16 @@
       "source": "/index",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/crm",
+      "destination": "https://crm.atprimedigitalmedia.com/",
+      "permanent": false
+    },
+    {
+      "source": "/projects",
+      "destination": "https://prime-projects.atprime.workers.dev/",
+      "permanent": false
     }
   ]
 }
