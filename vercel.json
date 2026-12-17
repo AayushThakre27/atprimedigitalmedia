@@ -55,7 +55,7 @@
     },
     {
       "source": "/projects",
-      "destination": "https://prime-projects.atprime.workers.dev/",
+      "destination": "https://project.atprimedigitalmedia.com/",
       "permanent": false
     }
   ]
