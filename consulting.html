@@ -20,7 +20,7 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AT Prime Digital Media">
-  <meta property="og:title" content="An IIM Bangalore Mind on Your Business. For Just ₹399.">
+  <meta property="og:title" content="Stop Losing Customers You Already Paid For. One Hour, Just ₹399.">
   <meta property="og:description" content="One focused hour with Kaustubh Gomase, IIM Bangalore, to find where your money slips out, plus a written plan to stop it. ₹399.">
   <meta property="og:url" content="https://atprimedigitalmedia.com/consulting">
   <meta property="og:image" content="https://atprimedigitalmedia.com/kaustubh-gomase.jpg">
@@ -264,7 +264,7 @@
           </li>
           <li><a href="/#faq">FAQ</a></li>
         </ul>
-        <a href="#book" class="btn btn-dark nav-cta">Book My Consultation</a>
+        <a href="https://rzp.io/rzp/lU314cgd" class="btn btn-dark nav-cta" target="_blank" rel="noopener" data-track="pay">Book My Consultation</a>
       </nav>
 
       <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span><span></span></button>
@@ -278,10 +278,10 @@
       <div class="container cs-hero-grid">
         <div class="cs-hero-copy">
           <span class="eyebrow-tag eyebrow-dark">IIM Bangalore · India's No. 1 B‑School (FT 2026)</span>
-          <h1 id="cs-title">An IIM Bangalore Mind on Your Business. <b>For Just ₹399.</b></h1>
+          <h1 id="cs-title">Stop Losing Customers You Already Paid For. <b>One Hour, Just ₹399.</b></h1>
           <p class="lead">Cold enquiries, junk leads, buyers who haggle on price. In one focused hour, Kaustubh Gomase, an IIM Bangalore MBA and the strategist behind ₹50 Cr in client sales, finds exactly where your money is leaking and hands you a written plan to plug it.</p>
           <div class="cs-actions">
-            <a href="#book" class="btn btn-saffron btn-lg">Book My Consultation · ₹399</a>
+            <a href="https://rzp.io/rzp/lU314cgd" class="btn btn-saffron btn-lg" target="_blank" rel="noopener" data-track="pay">Book My Consultation · ₹399</a>
             <a href="#method" class="cs-textlink">See what happens in the hour</a>
           </div>
           <ul class="cs-chips" aria-label="Session details">
@@ -378,7 +378,7 @@
           <span class="eyebrow-tag eyebrow-dark">The Method</span>
           <h2 id="method-title">The 60-Minute <b>Leak Audit</b></h2>
           <p class="lead">Not a pep talk and not a sales pitch. A structured hour built on the same process Kaustubh used to run growth for client teams at Amura Marketing Technologies and K2V2 Technologies.</p>
-          <a href="#book" class="btn btn-saffron btn-lg">Book My Leak Audit · ₹399</a>
+          <a href="https://rzp.io/rzp/lU314cgd" class="btn btn-saffron btn-lg" target="_blank" rel="noopener" data-track="pay">Book My Leak Audit · ₹399</a>
         </div>
         <ol class="cs-stages">
           <li><span class="cs-min">Min 0 – 20</span><h3>Diagnose</h3><p>Walk through your numbers, from ad spend to enquiries to sales, and map where customers drop off.</p></li>
@@ -450,7 +450,7 @@
             <h3 id="mba-title">Get grilled by someone who cracked IIM Bangalore.</h3>
             <p>Mock interviews and profile reviews from a current IIM Bangalore student. 55+ prep sessions with 45+ aspirants, rated 9.95 out of 10, and more than half came back for another.</p>
           </div>
-          <a href="#book" class="btn btn-dark">Book a Mock Interview · ₹399</a>
+          <a href="https://rzp.io/rzp/lU314cgd" class="btn btn-dark" target="_blank" rel="noopener" data-track="pay">Book a Mock Interview · ₹399</a>
         </aside>
       </div>
     </section>
@@ -539,7 +539,7 @@
       <div class="container cs-final-inner">
         <h2 id="final-title">India's No. 1 B‑School Thinking. <b>One Hour. Just ₹399.</b></h2>
         <div class="cs-final-actions">
-          <a href="#book" class="btn btn-saffron btn-lg">Book My Consultation · ₹399</a>
+          <a href="https://rzp.io/rzp/lU314cgd" class="btn btn-saffron btn-lg" target="_blank" rel="noopener" data-track="pay">Book My Consultation · ₹399</a>
           <a href="https://wa.me/918983390648?text=Hi%20AT%20Prime%2C%20I%27d%20like%20to%20know%20more%20about%20a%20session%20with%20Kaustubh." class="cs-textlink" target="_blank" rel="noopener">Or ask a question on WhatsApp</a>
         </div>
       </div>
@@ -616,7 +616,7 @@
   </footer>
 
   <div class="mobile-bar" aria-label="Quick contact">
-    <a href="#book" class="mb-book">Book · ₹399</a>
+    <a href="https://rzp.io/rzp/lU314cgd" class="mb-book" target="_blank" rel="noopener" data-track="pay">Book · ₹399</a>
     <a href="https://wa.me/918983390648?text=Hi%20AT%20Prime%2C%20I%27d%20like%20to%20book%20a%20consulting%20session%20with%20Kaustubh." target="_blank" rel="noopener" class="mb-wa">WhatsApp Us</a>
   </div>
 
@@ -634,8 +634,11 @@
       document.addEventListener("click", function (e) {
         var a = e.target.closest && e.target.closest("[data-track]");
         if (a) window.dataLayer.push({ event: a.getAttribute("data-track") === "calendar" ? "consult_book_click" : "consult_pay_click", value: 399, currency: "INR" });
-        var b = e.target.closest && e.target.closest('a[href="#book"]');
-        if (b) window.dataLayer.push({ event: "consult_cta_click" });
+        // Payment opens in a new tab; bring this page to step 2 so "Choose My Time Slot" is waiting on return
+        if (a && a.getAttribute("data-track") === "pay" && !a.closest("#book")) {
+          var book = document.getElementById("book");
+          if (book) setTimeout(function () { book.scrollIntoView({ behavior: "smooth" }); }, 300);
+        }
       }, true);
     })();
   </script>
