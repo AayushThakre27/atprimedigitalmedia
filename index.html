@@ -46,7 +46,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261217">
+  <link rel="stylesheet" href="/styles.css?v=20261223">
 
   <!-- ============ Structured data ============ -->
   <script type="application/ld+json">
@@ -243,6 +243,7 @@
     <!-- ============ 1. HERO (Z-pattern) ============ -->
     <section class="hero" aria-labelledby="hero-title">
       <svg class="hero-contours" id="hero-contours" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <canvas class="hero-flow" id="hero-flow" aria-hidden="true"></canvas>
       <figure class="hero-art" aria-hidden="true"><img class="photo" src="https://images.pexels.com/photos/23496667/pexels-photo-23496667.jpeg?auto=compress&cs=tinysrgb&w=1200" srcset="https://images.pexels.com/photos/23496667/pexels-photo-23496667.jpeg?auto=compress&cs=tinysrgb&w=600 600w, https://images.pexels.com/photos/23496667/pexels-photo-23496667.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w, https://images.pexels.com/photos/23496667/pexels-photo-23496667.jpeg?auto=compress&cs=tinysrgb&w=1800 1800w" sizes="100vw" alt="Young creative team brainstorming ideas together" width="1200" height="800" fetchpriority="high" decoding="async"></figure>
 
       <div class="container hero-head">
@@ -253,40 +254,67 @@
       <div class="container hero-top">
         <div class="hero-copy">
           <p class="hero-tagline">Marketing Engineered.</p>
+          <p class="hero-auto"><span class="sr-only">We automate lead capture, WhatsApp follow-ups, lead scoring, ad reporting, SEO content and review requests.</span><span aria-hidden="true">We automate <span class="hero-type" id="hero-type">lead capture</span><span class="hero-caret"></span></span></p>
           <p class="hero-lede answer">AT Prime Digital Media is an AI-first digital marketing agency in Nagpur. We connect SEO, ads, WhatsApp, email and social media through AI-powered automation, so every lead is captured, followed up and converted.</p>
           <div class="hero-actions">
-            <a href="#contact" class="btn btn-dark btn-lg">Get a Free Audit</a>
+            <a href="#automation" class="btn btn-dark btn-lg">See How It Works</a>
             <a href="#health-check" class="btn btn-outline btn-lg">Take the Health Check</a>
           </div>
         </div>
 
-        <div class="growth" id="growth">
-          <div class="gp-head">
-            <p class="gp-title">Find Your Growth Plan</p>
-            <p class="gp-step" id="gp-step">Step 1 of 3</p>
+        <!-- Quick enquiry: same delivery as the main form (CRM, Web3Forms email, thank-you page) -->
+        <form class="hero-form js-lead" id="hero-form" data-method="hero_form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="e80100d4-0e10-4c52-a2d8-9b0892d45c68">
+          <input type="hidden" name="subject" value="New enquiry from atprimedigitalmedia.com (top form)">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="hf-kicker"><span class="live-dot" aria-hidden="true"></span>Free audit · we call you first</p>
+          <h2 class="hf-title">Get Your Free Marketing Audit</h2>
+          <div class="field"><label for="h-name">Full name</label><input id="h-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="h-phone">Phone or WhatsApp</label><input id="h-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+\s\-]{8,16}"></div>
+          <div class="field full"><label for="h-email">Work email</label><input id="h-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="h-business">Business name <small>(optional)</small></label><input id="h-business" name="business" type="text" autocomplete="organization"></div>
+          <div class="field">
+            <label for="h-service">What do you need? <small>(optional)</small></label>
+            <select id="h-service" name="service">
+              <option value="">Not sure yet</option>
+              <option>Complete full-funnel marketing</option>
+              <option>Google Ads</option>
+              <option>Meta Ads (Facebook and Instagram)</option>
+              <option>SEO and AI search</option>
+              <option>Social media marketing</option>
+              <option>WhatsApp marketing</option>
+              <option>CRM and marketing automation</option>
+              <option>Website or landing page</option>
+              <option>Other</option>
+            </select>
           </div>
-          <div class="gp-dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
-
-          <div class="gp-stage" id="gp-stage">
-            <p class="gp-q" id="gp-q" tabindex="-1">What kind of business do you run?</p>
-            <div class="gp-opts" id="gp-opts" role="group" aria-labelledby="gp-q"></div>
-            <div class="gp-foot">
-              <button type="button" class="gp-back" id="gp-back" hidden>Back</button>
-              <span class="gp-hint">3 quick taps. Free plan.</span>
-            </div>
-          </div>
-
-          <div class="gp-result" id="gp-result" hidden>
-            <p class="gp-q" id="gp-rtitle" tabindex="-1">Your plan for more enquiries</p>
-            <ol class="gp-plan" id="gp-plan"></ol>
-            <p class="gp-tip" id="gp-tip"></p>
-            <a href="#contact" class="btn btn-saffron btn-lg full" id="gp-cta">Get This Plan Free</a>
-            <button type="button" class="gp-back gp-restart" id="gp-restart">Start Over</button>
-          </div>
-        </div>
+          <button type="submit" class="btn btn-saffron btn-lg full hf-btn">Get My Free Audit</button>
+          <p class="form-note">Reply within one working day. Your details are never shared.</p>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
 
+      <div class="hero-live" aria-hidden="true">
+        <p class="hl-label"><span class="live-dot"></span>Running for clients</p>
+        <div class="hl-window"><div class="hl-track">
+          <span><b>New lead</b> Google Ads → CRM in seconds</span>
+          <span><b>WhatsApp</b> reply sent automatically</span>
+          <span><b>Lead scored</b> Hot · call task created</span>
+          <span><b>Missed call</b> → WhatsApp follow-up</span>
+          <span><b>Report</b> weekly results sent to the owner</span>
+          <span><b>After sale</b> Google review request sent</span>
+          <span><b>New lead</b> Instagram DM → CRM</span>
+          <span><b>Nurture</b> day-3 offer email sent</span>
+        </div></div>
+      </div>
     </section>
+
+    <!-- ============ CHANNEL BAND: everything we connect ============ -->
+    <div class="channel-band" aria-label="Channels we connect">
+      <div class="cb-track">
+        <span>Google Ads</span><span>Meta Ads</span><span>Instagram</span><span>WhatsApp Business API</span><span>SEO</span><span>AI Search</span><span>Email Automation</span><span>LinkedIn ABM</span><span>Amazon Ads</span><span>GA4 and GTM</span><span>CRM</span><span>Landing Pages</span>
+      </div>
+    </div>
 
     <!-- ============ 2. AI AT AT: AUTOMATION CORE (Z row: copy left, workflow right) ============ -->
     <section class="section automation" id="automation" aria-labelledby="auto-title">
@@ -303,14 +331,17 @@
           <a href="#contact" class="btn btn-dark btn-lg" data-service="CRM and marketing automation">Automate My Lead Follow-Up</a>
         </div>
 
-        <figure class="flow" aria-label="Example automated lead journey">
+        <figure class="flow flow-live" id="flow" aria-label="Example automated lead journey">
+          <div class="flow-top"><span class="live-dot" aria-hidden="true"></span><b>One lead, start to finish</b><span class="flow-clock" id="flow-clock" aria-hidden="true">0 sec</span></div>
           <ol class="flow-list">
+            <li class="flow-rail" aria-hidden="true"><i class="flow-dot" id="flow-dot"></i></li>
             <li><span class="f-ico" aria-hidden="true">01</span><div><b>Lead Arrives</b><span>Google Ads, Meta Ads, website or SEO</span></div><em>0 sec</em></li>
             <li><span class="f-ico" aria-hidden="true">02</span><div><b>AI Qualifies</b><span>Scores intent, budget and location</span></div><em>5 sec</em></li>
             <li><span class="f-ico" aria-hidden="true">03</span><div><b>Instant Follow-Up</b><span>WhatsApp message and welcome email</span></div><em>30 sec</em></li>
             <li><span class="f-ico" aria-hidden="true">04</span><div><b>Sales Alerted</b><span>Lead added to CRM with a call task</span></div><em>1 min</em></li>
             <li><span class="f-ico" aria-hidden="true">05</span><div><b>Nurture to Sale</b><span>Reminders, offers and retargeting</span></div><em>Ongoing</em></li>
           </ol>
+          <div class="flow-console" id="flow-console" aria-hidden="true"></div>
           <figcaption>An example automated journey we set up for clients.</figcaption>
         </figure>
       </div>
@@ -731,7 +762,7 @@
         </div>
 
         <!-- Form delivery: Web3Forms sends each submission to aayushthakre111@gmail.com. -->
-        <form class="lead-form" id="lead-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <form class="lead-form js-lead" id="lead-form" data-method="website_form" action="https://api.web3forms.com/submit" method="POST" novalidate>
           <input type="hidden" name="access_key" value="e80100d4-0e10-4c52-a2d8-9b0892d45c68">
           <input type="hidden" name="subject" value="New enquiry from atprimedigitalmedia.com">
           <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -857,9 +888,10 @@
   </a>
 
   <script src="/lead-capture.js?v=1" data-crm="https://crm.atprimedigitalmedia.com" defer></script>
-  <script src="/script.js?v=crm1" defer></script>
+  <script src="/script.js?v=motion1" defer></script>
   <script src="/popup.js?v=6" defer></script>
   <script src="/tools.js?v=1" defer></script>
+  <script src="/motion.js?v=1" defer></script>
   <script>
     (function () {
       var fig = document.getElementById("reach-map");

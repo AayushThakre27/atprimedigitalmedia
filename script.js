@@ -398,8 +398,10 @@
   }
 
   /* ---------- Lead form ---------- */
-  var form = $("lead-form");
-  if (!form) return;
+  // Every form with class js-lead (top form and contact form) sends leads the same way
+  document.querySelectorAll("form.js-lead").forEach(bindLeadForm);
+  function bindLeadForm(form) {
+  var method = form.getAttribute("data-method") || "website_form";
   var statusEl = form.querySelector(".form-status"), submitBtn = form.querySelector('button[type="submit"]');
   function setStatus(msg, type) { statusEl.textContent = msg; statusEl.className = "form-status" + (type ? " " + type : ""); }
 
@@ -441,7 +443,7 @@
     if (data.get("botcheck")) return;
     var key = data.get("access_key");
     var crm = window.ATPCRM, ref = crm ? crm.newRef() : "";
-    saveLead("website_form", data, ref);
+    saveLead(method, data, ref);
     // The CRM and Web3Forms both receive the lead. One success is enough, so either can cover for the other
     var toCrm = crm && crm.live ? crm.submit(ref, data).then(function () { return true; }, function () { return false; }) : Promise.resolve(false);
     // Thank-you page opens in a new tab; this tab stays on the site
@@ -461,6 +463,7 @@
       if (btn) btn.disabled = false;
       if (!ok) { setStatus("We couldn't send your details. Please WhatsApp us on +91 89833 90648 or email aayushthakre111@gmail.com.", "err"); return; }
       form.reset();
+      try { localStorage.setItem("atp_lead_done", "1"); } catch (err) {}
       setStatus("Thank you. Your request is in, and we'll reply within one working day.", "ok");
       var thanksTab = window.open("/thank-you", "_blank");
       if (!thanksTab) window.location.href = "/thank-you";
@@ -471,4 +474,5 @@
     var f = e.target.closest(".field");
     if (f && f.classList.contains("invalid") && e.target.checkValidity()) { f.classList.remove("invalid"); e.target.removeAttribute("aria-invalid"); }
   });
+  }
 })();
