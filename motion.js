@@ -92,7 +92,7 @@
   /* ---------- 2. "We automate ___" typing line ---------- */
   var typeEl = $("hero-type");
   if (typeEl && !reduce) {
-    var words = ["lead capture", "WhatsApp follow-ups", "lead scoring", "ad reporting", "SEO content", "review requests"];
+    var words = ["Lead Capture", "WhatsApp Follow-Ups", "Lead Scoring", "Ad Reporting", "SEO Content", "Review Requests"];
     var wi = 0, ci = words[0].length, del = true;
     function tick() {
       if (del) { ci--; if (ci <= 0) { del = false; wi = (wi + 1) % words.length; } }
@@ -162,14 +162,14 @@
     addLead(false); addLead(false); addLead(false);
     if (!reduce) { var crmT = null; onScreen(rows, function (v) { if (v && !crmT) crmT = setInterval(function () { addLead(true); }, 2400); else if (!v && crmT) { clearInterval(crmT); crmT = null; } }); }
   }
-  var card = $("tv-card"), timer = $("tv-timer");
+  var card = $("tv-card"), pmTimer = $("tv-timer");
   if (card) {
     var col = 0, mins = 130;
     function moveCard() {
       col = (col + 1) % 3;
       card.style.setProperty("--col", col);
       card.classList.toggle("done", col === 2);
-      if (col === 1) { mins += 25 + Math.round(Math.random() * 20); if (timer) timer.textContent = Math.floor(mins / 60) + "h " + (mins % 60) + "m"; }
+      if (col === 1) { mins += 25 + Math.round(Math.random() * 20); if (pmTimer) pmTimer.textContent = Math.floor(mins / 60) + "h " + (mins % 60) + "m"; }
     }
     if (!reduce) { var pmT = null; onScreen(card, function (v) { if (v && !pmT) pmT = setInterval(moveCard, 1900); else if (!v && pmT) { clearInterval(pmT); pmT = null; } }); }
   }
