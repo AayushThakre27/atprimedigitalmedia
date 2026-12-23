@@ -843,10 +843,6 @@ svg.ext { width: 10px; height: 10px; flex: none; }
 @keyframes livePulse { 0% { transform: scale(.5); opacity: .8; } 100% { transform: scale(1.6); opacity: 0; } }
 
 /* typing line */
-.hero-auto { margin-top: 14px; font-family: var(--display); font-weight: 600; font-size: clamp(1.05rem, 1.7vw, 1.3rem); letter-spacing: -0.02em; color: var(--teal); min-height: 1.5em; }
-.hero-type { display: inline-block; padding: 2px 10px; border-radius: 8px; background: var(--teal); color: var(--on-dark); }
-.hero-caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 4px; vertical-align: -0.15em; background: var(--teal); }
-@media (prefers-reduced-motion: no-preference) { .hero-caret { animation: caret 1s steps(1) infinite; } }
 @keyframes caret { 50% { opacity: 0; } }
 
 /* top form */
@@ -924,3 +920,123 @@ svg.ext { width: 10px; height: 10px; flex: none; }
   .hero-form { grid-template-columns: 1fr; }
   .flow-console { font-size: .74rem; }
 }
+
+
+/* =========================================================
+   Motion v2: calmer hero, page-wide rhythm
+   ========================================================= */
+/* "We automate ___": a quiet label, then the changing word in the headline face */
+.hero-auto { margin-top: 18px; min-height: 2.2em; }
+.ha-row { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; }
+.ha-label { font-family: var(--sans); font-weight: 700; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); padding: 5px 10px; border: 1.5px solid rgba(15, 58, 64, .35); border-radius: 999px; transform: translateY(-3px); }
+.ha-word { font-family: var(--display); font-weight: 600; font-size: clamp(1.35rem, 2.3vw, 1.75rem); letter-spacing: -0.03em; color: var(--ink); line-height: 1.2; background: linear-gradient(var(--teal), var(--teal)) left bottom / 100% 3px no-repeat; padding-bottom: 3px; }
+.hero-type { display: inline; padding: 0; background: none; color: inherit; border-radius: 0; }
+.hero-caret { display: inline-block; width: 3px; height: .95em; margin-left: 3px; vertical-align: -0.08em; background: var(--teal); border-radius: 2px; }
+@media (prefers-reduced-motion: no-preference) { .hero-caret { animation: caret 1s steps(1) infinite; } }
+
+/* Lead sources: one tidy row the flow lines start from */
+.hero-sources { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 30px; }
+.hs-label { width: 100%; margin-bottom: 2px; font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(15, 58, 64, .75); }
+.hs-chip { position: relative; padding: 5px 11px; border-radius: 999px; background: rgba(255, 246, 238, .72); border: 1px solid rgba(15, 58, 64, .14); font-family: var(--sans); font-weight: 600; font-size: .82rem; color: var(--teal); transition: background-color .3s ease, color .3s ease, transform .3s ease; }
+.hs-chip.ping { animation: chipPing 1.1s ease; }
+@keyframes chipPing { 0% { background: var(--teal); color: var(--on-dark); transform: translateY(-2px); } 70% { background: var(--teal); color: var(--on-dark); } 100% { transform: none; } }
+@media (max-width: 899px) { .hero-flow { display: none; } .hero-sources { margin-top: 24px; } }
+
+/* Header: reading progress */
+.scroll-prog { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--saffron); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+
+/* Headings: bold keywords get a saffron highlight */
+main h2 b { background: linear-gradient(rgba(242, 138, 33, .32), rgba(242, 138, 33, .32)) left 88% / 0% .28em no-repeat; transition: background-size 1s cubic-bezier(.2, .8, .2, 1) .15s; }
+main h2.hl-in b { background-size: 100% .28em; }
+/* dark sections: a thin saffron underline instead of a highlighter */
+.tools h2 b, .contact h2 b { background-image: linear-gradient(var(--saffron), var(--saffron)); background-position: left 98%; background-size: 0% .08em; }
+.tools h2.hl-in b, .contact h2.hl-in b { background-size: 100% .08em; }
+
+/* Reveal (overrides the first version) */
+.rv { opacity: 0; transform: translateY(28px); transition: opacity .75s ease, transform .75s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--rv-d, 0ms); }
+.rv.rv-in { opacity: 1; transform: none; }
+
+/* Services: a light runs along the funnel; cards lift and their service lines light up */
+.funnel li { position: relative; overflow: hidden; }
+.funnel li::after { content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 40%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .funnel li::after { animation: funnelRun 6s linear infinite; }
+  .funnel li:nth-child(2)::after { animation-delay: .5s; } .funnel li:nth-child(3)::after { animation-delay: 1s; } .funnel li:nth-child(4)::after { animation-delay: 1.5s; }
+}
+@keyframes funnelRun { 0% { left: -40%; } 18%, 100% { left: 110%; } }
+.svc-col { transition: transform .35s ease, box-shadow .35s ease; }
+.svc-col:hover { transform: translateY(-6px); box-shadow: 0 30px 50px -30px rgba(94, 38, 4, .45); }
+.svc-col h3 { background: linear-gradient(var(--saffron), var(--saffron)) left bottom / 0 2px no-repeat; border-bottom-color: rgba(242, 138, 33, .25); transition: background-size .9s ease .2s; }
+.svc-col.rv-in h3, .svc-col:not(.rv) h3 { background-size: 100% 2px; }
+.svc-col li { position: relative; transition: padding-left .25s ease; }
+.svc-col li::before { content: ""; position: absolute; left: 0; top: 18px; width: 0; height: 2px; background: var(--saffron); transition: width .25s ease; }
+.svc-col li:first-child::before { top: 6px; }
+.svc-col li:hover { padding-left: 16px; }
+.svc-col li:hover::before { width: 10px; }
+
+/* Tools: a slow light circles each card */
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.tool-grid .tool { position: relative; isolation: isolate; }
+.tool-grid .tool::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: conic-gradient(from var(--spin), transparent 0 70%, rgba(242, 138, 33, .9) 85%, transparent 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; z-index: -1; }
+@media (prefers-reduced-motion: no-preference) { .tool-grid .tool::after { animation: spin 7s linear infinite; } .tool-grid .tool + .tool::after { animation-delay: -3.5s; } }
+@keyframes spin { to { --spin: 360deg; } }
+.tool-tags li:first-child::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 7px; border-radius: 50%; background: var(--saffron); vertical-align: 1px; }
+@media (prefers-reduced-motion: no-preference) { .tool-tags li:first-child::before { animation: blink 1.6s ease-in-out infinite; } }
+@keyframes blink { 50% { opacity: .25; } }
+
+/* Industries: tabs slide, points arrive one by one */
+.ind-tabs [role="tab"] { transition: background-color .25s ease, color .25s ease, transform .25s ease; }
+.ind-tabs [role="tab"]:hover { transform: translateX(4px); }
+@media (prefers-reduced-motion: no-preference) {
+  .ind-panel:not([hidden]) .ind-points li { animation: stepIn .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .ind-panel:not([hidden]) .ind-points li:nth-child(2) { animation-delay: .1s; }
+  .ind-panel:not([hidden]) .ind-points li:nth-child(3) { animation-delay: .2s; }
+  .ind-panel:not([hidden]) .ind-photo { animation: photoIn .8s ease both; }
+}
+@keyframes photoIn { from { opacity: 0; transform: scale(1.04); } }
+
+/* Why partner: photo moves with the scroll, cards lift, numbers glow */
+.photo-band { overflow: hidden; border-radius: 20px; }
+.photo-band .photo { transition: transform .1s linear; will-change: transform; }
+.choose-grid li { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; overflow: hidden; }
+.choose-grid li::after { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 0; background: var(--saffron); transition: width .5s ease; }
+.choose-grid li:hover { transform: translateY(-5px); box-shadow: 0 26px 46px -30px rgba(94, 38, 4, .45); border-color: rgba(242, 138, 33, .4); }
+.choose-grid li:hover::after, .choose-grid li.rv-in::after { width: 100%; }
+.choose-grid li::before { transition: background-color .35s ease, color .35s ease, transform .35s ease; }
+.choose-grid li:hover::before { background: var(--saffron); color: var(--ink); transform: rotate(-8deg) scale(1.08); }
+
+/* First 90 days: a glowing marker rides the line, reached numbers pop */
+.steps::after { box-shadow: 0 0 12px rgba(242, 138, 33, .6); }
+.steps li .s-num { transition: background-color .3s ease, border-color .3s ease, transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+.steps li.reached .s-num { transform: scale(1.08); box-shadow: 0 0 0 6px rgba(242, 138, 33, .18); }
+.steps li:hover h3 { color: var(--saffron-deep); }
+
+/* Founder: stats lift, timeline line draws */
+.founder-stats li, .adv-stats li { transition: transform .35s ease, box-shadow .35s ease; }
+.founder-stats li:hover, .adv-stats li:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -28px rgba(94, 38, 4, .45); }
+.founder-stats b, .adv-stats b { font-variant-numeric: tabular-nums; }
+.founder-card, .adv-card { transition: transform .5s ease; }
+.founder-card:hover { transform: translateY(-6px) rotate(-.4deg); }
+.founder-path li { transition: transform .3s ease; }
+.founder-path li:hover { transform: translateY(-4px); }
+@media (prefers-reduced-motion: no-preference) { .fp-now .fp-year { animation: blink 2s ease-in-out infinite; } }
+
+/* FAQ: answers slide open */
+.faq-list summary { transition: color .2s ease; }
+.faq-list summary:hover { color: var(--saffron-deep); }
+@media (prefers-reduced-motion: no-preference) { .faq-list details[open] > p { animation: faqOpen .4s cubic-bezier(.2, .8, .2, 1); } }
+@keyframes faqOpen { from { opacity: 0; transform: translateY(-8px); } }
+
+/* Contact: contour lines draw in, submit buttons shimmer */
+@media (prefers-reduced-motion: no-preference) {
+  .section-contours path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .section-contours.draw path { animation: draw 3s cubic-bezier(.4, 0, .2, 1) forwards; animation-delay: calc(var(--d, 0) * 50ms); }
+  .lead-form .btn-saffron, .hero-form .btn-saffron { position: relative; overflow: hidden; }
+  .lead-form .btn-saffron::after, .hero-form .btn-saffron::after { content: ""; position: absolute; top: 0; bottom: 0; left: -30%; width: 30%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .28), transparent); transform: skewX(-20deg); animation: shine 5.5s ease-in-out infinite; }
+}
+@keyframes shine { 0%, 60% { left: -30%; } 100% { left: 130%; } }
+.lead-form .field input:focus, .lead-form .field select:focus, .lead-form .field textarea:focus { transform: translateY(-1px); }
+
+/* Buttons everywhere: small lift */
+.btn { transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease, color .2s ease; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 24px -16px rgba(22, 40, 44, .6); }

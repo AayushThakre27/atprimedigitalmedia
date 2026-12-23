@@ -1,98 +1,83 @@
-/* AT Prime: motion layer. Hero lead-flow canvas, typing line, live automation demo and scroll reveals.
-   Everything pauses when off screen and stays still for visitors who prefer reduced motion. */
+/* AT Prime: motion layer for the whole homepage.
+   One idea runs through it: a lead moves through the business, and the page moves with it.
+   Everything pauses off screen and stays still for visitors who prefer reduced motion. */
 (function () {
   "use strict";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (id) { return document.getElementById(id); };
-  function onScreen(el, cb) {
+  var all = function (sel, root) { return [].slice.call((root || document).querySelectorAll(sel)); };
+  function onScreen(el, cb, threshold) {
     if (!("IntersectionObserver" in window)) { cb(true); return; }
-    new IntersectionObserver(function (en) { cb(en[0].isIntersecting); }, { threshold: 0.05 }).observe(el);
+    new IntersectionObserver(function (en) { cb(en[0].isIntersecting); }, { threshold: threshold || 0.05 }).observe(el);
+  }
+  function once(el, cb, threshold) {
+    if (!("IntersectionObserver" in window)) { cb(); return; }
+    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); cb(); } }, { threshold: threshold || 0.3 });
+    io.observe(el);
   }
 
-  /* ---------- 1. Hero: leads from every channel flowing into one form ---------- */
+  /* ---------- 1. Hero: leads leave each source chip and flow into the form ---------- */
   var canvas = $("hero-flow"), hero = canvas && canvas.closest(".hero"), target = $("hero-form");
-  if (canvas && hero && target && canvas.getContext) {
-    var ctx = canvas.getContext("2d"), W = 0, H = 0, dpr = 1, lanes = [], dots = [], rings = [], running = false, last = 0, tx = 0, ty = 0;
-    var NAMES = ["Google Ads", "Meta Ads", "SEO", "WhatsApp", "Instagram", "Email", "LinkedIn"];
-    var mobile = function () { return W < 900; };
+  var chips = all(".hs-chip");
+  if (canvas && hero && target && chips.length && canvas.getContext) {
+    var ctx = canvas.getContext("2d"), W = 0, H = 0, lanes = [], dots = [], rings = [], running = false, last = 0, tx = 0, ty = 0, enabled = true;
     function layout() {
-      var r = hero.getBoundingClientRect(), f = target.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var r = hero.getBoundingClientRect(), f = target.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = r.width; H = r.height;
+      enabled = W >= 900; // phones: the chips pulse on their own, no lines over the text
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       canvas.style.width = W + "px"; canvas.style.height = H + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      // Where every lane ends: the left edge of the form on desktop, its top on phones
-      if (mobile()) { tx = f.left - r.left + f.width / 2; ty = f.top - r.top - 6; }
-      else { tx = f.left - r.left - 4; ty = f.top - r.top + f.height * 0.42; }
-      lanes = [];
-      var n = mobile() ? 5 : NAMES.length;
-      for (var i = 0; i < n; i++) {
-        var k = i / (n - 1), sx, sy, c1x, c1y, c2x, c2y;
-        if (mobile()) {
-          // Phones: short lanes from both edges, just above the form
-          var left = i % 2 === 0;
-          sx = left ? -30 : W + 30; sy = ty - 130 + i * 22;
-          c1x = left ? W * 0.2 : W * 0.8; c1y = sy + 30; c2x = tx + (left ? -50 : 50); c2y = ty - 40;
-        } else {
-          // Lanes rise from the lower-left of the hero and curve into the form
-          sx = -40; sy = H * (0.6 + k * 0.26);
-          c1x = W * (0.18 + k * 0.1); c1y = H * (0.98 - k * 0.04);
-          c2x = tx - W * (0.16 - k * 0.04); c2y = ty + (k - 0.5) * H * 0.22;
-        }
-        lanes.push({ p: [sx, sy, c1x, c1y, c2x, c2y, tx, ty], name: NAMES[i], next: Math.random() * 1200 });
-      }
+      tx = f.left - r.left - 2; ty = f.top - r.top + f.height * 0.5;
+      lanes = chips.map(function (c, i) {
+        var b = c.getBoundingClientRect(), sx = b.left - r.left + b.width / 2, sy = b.bottom - r.top + 2;
+        // drop below the chip, sweep right under the copy, rise into the form
+        var dip = 44 + i * 9;
+        return { chip: c, p: [sx, sy, sx + 30, sy + dip, tx - 140 - i * 6, ty + 30 + (i - 3) * 8, tx, ty], next: 600 + i * 420 + Math.random() * 900 };
+      });
     }
-    function pt(l, t) {
-      var p = l.p, u = 1 - t;
+    function pt(p, t) {
+      var u = 1 - t;
       return [u * u * u * p[0] + 3 * u * u * t * p[2] + 3 * u * t * t * p[4] + t * t * t * p[6],
               u * u * u * p[1] + 3 * u * u * t * p[3] + 3 * u * t * t * p[5] + t * t * t * p[7]];
     }
+    function ping(chip) { chip.classList.remove("ping"); void chip.offsetWidth; chip.classList.add("ping"); }
     function draw(now) {
       var dt = Math.min(48, now - (last || now)); last = now;
       ctx.clearRect(0, 0, W, H);
-      // lanes: faint curves with a dashed current running along them
-      ctx.lineWidth = 1.2;
-      lanes.forEach(function (l, i) {
-        var p = l.p;
-        ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.bezierCurveTo(p[2], p[3], p[4], p[5], p[6], p[7]);
-        ctx.globalAlpha = mobile() ? 0.6 : 1;
-        ctx.strokeStyle = "rgba(15, 58, 64, .16)"; ctx.setLineDash([]); ctx.stroke();
-        ctx.setLineDash([3, 14]); ctx.lineDashOffset = -now / 40 - i * 7;
-        ctx.strokeStyle = "rgba(15, 58, 64, .32)"; ctx.stroke();
-        // channel label where the lane comes into view
-        var lp = pt(l, 0.14);
-        if (!mobile() && lp[0] > 8 && lp[0] < W - 8 && lp[1] < H - 110) {
-          ctx.setLineDash([]);
-          ctx.font = "600 11px Sora, system-ui, sans-serif";
-          var w = ctx.measureText(l.name).width + 16;
-          ctx.fillStyle = "rgba(255, 246, 238, .78)";
-          ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(lp[0] - w / 2, lp[1] - 11, w, 22, 11); else ctx.rect(lp[0] - w / 2, lp[1] - 11, w, 22); ctx.fill();
-          ctx.fillStyle = "#0F3A40"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(l.name, lp[0], lp[1] + 0.5);
+      if (enabled) {
+        lanes.forEach(function (l, i) {
+          var p = l.p;
+          ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.bezierCurveTo(p[2], p[3], p[4], p[5], p[6], p[7]);
+          ctx.setLineDash([]); ctx.lineWidth = 1; ctx.strokeStyle = "rgba(15, 58, 64, .14)"; ctx.stroke();
+          ctx.setLineDash([2, 10]); ctx.lineDashOffset = -now / 45 - i * 5; ctx.strokeStyle = "rgba(15, 58, 64, .3)"; ctx.stroke();
+          l.next -= dt;
+          if (running && l.next <= 0) {
+            dots.push({ p: p, t: 0, v: 0.00034 + Math.random() * 0.00012, hot: Math.random() < 0.35 });
+            ping(l.chip); l.next = 2600 + Math.random() * 3200;
+          }
+        });
+        ctx.setLineDash([]);
+        for (var d = dots.length - 1; d >= 0; d--) {
+          var o = dots[d]; o.t += o.v * dt;
+          if (o.t >= 1) { rings.push({ r: 5, a: 0.5 }); dots.splice(d, 1); continue; }
+          for (var s = 5; s >= 0; s--) {
+            var q = pt(o.p, Math.max(0, o.t - s * 0.01));
+            ctx.beginPath(); ctx.arc(q[0], q[1], 3 - s * 0.4, 0, 6.283);
+            ctx.fillStyle = o.hot ? "rgba(255, 246, 238," + (1 - s * 0.17) + ")" : "rgba(15, 58, 64," + (0.9 - s * 0.15) + ")";
+            ctx.fill();
+          }
         }
-        // spawn a new lead on this lane now and then
-        l.next -= dt;
-        if (running && l.next <= 0) { dots.push({ l: l, t: 0, v: 0.00022 + Math.random() * 0.00018, r: 2.2 + Math.random() * 1.8, hot: Math.random() < 0.3 }); l.next = 900 + Math.random() * 2400; }
-      });
-      ctx.setLineDash([]); ctx.globalAlpha = 1;
-      // leads travelling, each with a short trail
-      for (var d = dots.length - 1; d >= 0; d--) {
-        var o = dots[d]; o.t += o.v * dt;
-        if (o.t >= 1) { rings.push({ r: 4, a: 0.55 }); dots.splice(d, 1); continue; }
-        for (var s = 4; s >= 0; s--) {
-          var q = pt(o.l, Math.max(0, o.t - s * 0.012));
-          ctx.beginPath(); ctx.arc(q[0], q[1], o.r * (1 - s * 0.15), 0, 6.283);
-          ctx.fillStyle = o.hot ? "rgba(255, 246, 238," + (0.95 - s * 0.18) + ")" : "rgba(15, 58, 64," + (0.85 - s * 0.16) + ")";
-          ctx.fill();
+        for (var g = rings.length - 1; g >= 0; g--) {
+          var R = rings[g]; R.r += dt * 0.05; R.a -= dt * 0.001;
+          if (R.a <= 0) { rings.splice(g, 1); continue; }
+          ctx.beginPath(); ctx.arc(tx, ty, R.r, 0, 6.283); ctx.strokeStyle = "rgba(15, 58, 64," + R.a + ")"; ctx.lineWidth = 1.5; ctx.stroke();
         }
+        ctx.beginPath(); ctx.arc(tx, ty, 4.5, 0, 6.283); ctx.fillStyle = "#0F3A40"; ctx.fill();
+      } else if (running) {
+        // phones: light the chips one after another
+        lanes.forEach(function (l) { l.next -= dt; if (l.next <= 0) { ping(l.chip); l.next = 3800 + Math.random() * 2600; } });
       }
-      // arrival pulses at the form
-      for (var g = rings.length - 1; g >= 0; g--) {
-        var R = rings[g]; R.r += dt * 0.06; R.a -= dt * 0.0012;
-        if (R.a <= 0) { rings.splice(g, 1); continue; }
-        ctx.beginPath(); ctx.arc(tx, ty, R.r, 0, 6.283); ctx.strokeStyle = "rgba(15, 58, 64," + R.a + ")"; ctx.lineWidth = 1.5; ctx.stroke();
-      }
-      ctx.beginPath(); ctx.arc(tx, ty, 5, 0, 6.283); ctx.fillStyle = "#0F3A40"; ctx.fill();
       if (running && !reduce) requestAnimationFrame(draw);
     }
     function start() { if (running || reduce) return; running = true; last = 0; requestAnimationFrame(draw); }
@@ -104,25 +89,24 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); if (reduce) draw(0); });
   }
 
-  /* ---------- 2. Typing line under the tagline ---------- */
+  /* ---------- 2. "We automate ___" typing line ---------- */
   var typeEl = $("hero-type");
   if (typeEl && !reduce) {
     var words = ["lead capture", "WhatsApp follow-ups", "lead scoring", "ad reporting", "SEO content", "review requests"];
     var wi = 0, ci = words[0].length, del = true;
     function tick() {
-      var w = words[wi];
       if (del) { ci--; if (ci <= 0) { del = false; wi = (wi + 1) % words.length; } }
-      else { ci++; if (ci >= words[wi].length) { del = true; typeEl.textContent = words[wi]; return setTimeout(tick, 1700); } }
+      else { ci++; if (ci >= words[wi].length) { del = true; typeEl.textContent = words[wi]; return setTimeout(tick, 1800); } }
       typeEl.textContent = words[wi].slice(0, Math.max(0, ci)) || "\u200b";
-      setTimeout(tick, del ? 32 : 62);
+      setTimeout(tick, del ? 30 : 60);
     }
-    setTimeout(tick, 1700);
+    setTimeout(tick, 1800);
   }
 
   /* ---------- 3. Automation: one lead travelling through the journey, with a live log ---------- */
   var flow = $("flow");
   if (flow) {
-    var steps = [].slice.call(flow.querySelectorAll(".flow-list li:not(.flow-rail)")), dot = $("flow-dot"), clock = $("flow-clock"), con = $("flow-console");
+    var steps = all(".flow-list li:not(.flow-rail)", flow), dot = $("flow-dot"), clock = $("flow-clock"), con = $("flow-console");
     var LOG = [
       "→ New lead: dental clinic, Dharampeth · source Google Ads",
       "✓ Scored 86/100 · budget fits · marked Hot",
@@ -157,20 +141,77 @@
   }
 
   /* ---------- 4. Tickers: repeat the items once so the loop is seamless ---------- */
-  document.querySelectorAll(".hl-track, .cb-track").forEach(function (tr) {
+  all(".hl-track, .cb-track").forEach(function (tr) {
     [].slice.call(tr.children).forEach(function (c) { var k = c.cloneNode(true); k.setAttribute("aria-hidden", "true"); tr.appendChild(k); });
   });
 
-  /* ---------- 5. Sections glide in as they reach the screen ---------- */
-  if (!reduce && "IntersectionObserver" in window) {
-    var items = document.querySelectorAll("main .section:not(.hero) .container > *, .stage, .tool, .ind-panel");
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("rv-in"); io.unobserve(e.target); } });
-    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
-    items.forEach(function (el, i) {
-      var r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight) return; // already on screen: leave as is
-      el.classList.add("rv"); el.style.setProperty("--rv-d", (i % 3) * 70 + "ms"); io.observe(el);
+  /* ---------- 5. Scroll progress line under the header ---------- */
+  var header = document.querySelector(".site-header");
+  if (header) {
+    var bar = document.createElement("span"); bar.className = "scroll-prog"; bar.setAttribute("aria-hidden", "true"); header.appendChild(bar);
+    var pending = false;
+    window.addEventListener("scroll", function () {
+      if (pending) return; pending = true;
+      requestAnimationFrame(function () {
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ")"; pending = false;
+      });
+    }, { passive: true });
+  }
+
+  if (reduce || !("IntersectionObserver" in window)) {
+    all("h2").forEach(function (h) { h.classList.add("hl-in"); });
+    return;
+  }
+
+  /* ---------- 6. Headings: the bold keywords get a saffron highlight as they arrive ---------- */
+  all("main h2").forEach(function (h) { once(h, function () { h.classList.add("hl-in"); }, 0.6); });
+
+  /* ---------- 7. Content glides in, card by card ---------- */
+  var groups = [
+    ".z-head", ".z-copy", ".funnel", ".svc-col", ".tool", ".ind-tabs", ".reach", ".quiz", ".health .z-copy",
+    ".photo-band", ".choose-grid li", ".steps li", ".founder-stats li", ".founder-card", ".founder-path li",
+    ".adv-card", ".adv-stats li", ".faq-list details", ".contact-copy", ".lead-form", ".areas-inner > *"
+  ];
+  var seen = new Set();
+  groups.forEach(function (sel) {
+    all(sel).forEach(function (el, i) {
+      if (seen.has(el) || el.closest(".hero")) return;
+      seen.add(el);
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return; // already on screen
+      el.classList.add("rv"); el.style.setProperty("--rv-d", (i % 4) * 90 + "ms");
+      once(el, function () { el.classList.add("rv-in"); }, 0.12);
     });
+  });
+
+  /* ---------- 8. Numbers count up when they come into view ---------- */
+  all(".founder-stats b, .adv-stats b").forEach(function (b) {
+    var txt = b.textContent, m = txt.match(/^([^\d]*)([\d][\d,]*\.?\d*)(.*)$/);
+    if (!m) return;
+    var pre = m[1], raw = m[2].replace(/,/g, ""), post = m[3], to = parseFloat(raw), dec = (raw.split(".")[1] || "").length;
+    b.setAttribute("aria-label", txt);
+    once(b, function () {
+      var t0 = performance.now(), dur = 1400;
+      (function step(now) {
+        var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        b.textContent = pre + (to * e).toFixed(dec) + post;
+        if (k < 1) requestAnimationFrame(step); else b.textContent = txt;
+      })(t0);
+    }, 0.6);
+  });
+
+  /* ---------- 9. Section backdrops: contour lines draw themselves in ---------- */
+  all(".section-contours").forEach(function (svg) { once(svg, function () { svg.classList.add("draw"); }, 0.15); });
+
+  /* ---------- 10. Photo band: gentle depth while scrolling past ---------- */
+  var band = document.querySelector(".photo-band .photo");
+  if (band) {
+    var bandOn = false;
+    onScreen(band, function (v) { bandOn = v; });
+    window.addEventListener("scroll", function () {
+      if (!bandOn) return;
+      var r = band.getBoundingClientRect(), k = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+      band.style.transform = "scale(1.08) translateY(" + (k * -24).toFixed(1) + "px)";
+    }, { passive: true });
   }
 })();
