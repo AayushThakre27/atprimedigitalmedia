@@ -145,6 +145,35 @@
     [].slice.call(tr.children).forEach(function (c) { var k = c.cloneNode(true); k.setAttribute("aria-hidden", "true"); tr.appendChild(k); });
   });
 
+  /* ---------- Our Tools: two small previews that keep working ---------- */
+  var rows = $("tv-crm-rows");
+  if (rows) {
+    var LEADS = [["New enquiry", "Google Ads", "hot", "Hot"], ["Clinic owner", "Meta Ads", "warm", "Warm"], ["Coaching institute", "SEO", "hot", "Hot"],
+      ["Retail store", "WhatsApp", "cold", "Cold"], ["Interior studio", "Instagram", "warm", "Warm"], ["Real estate broker", "Website form", "hot", "Hot"]];
+    var li = 0;
+    function addLead(animate) {
+      var L = LEADS[li++ % LEADS.length], r = document.createElement("li");
+      r.innerHTML = "<b></b><span></span><i class='" + L[2] + "'></i>";
+      r.children[0].textContent = L[0]; r.children[1].textContent = L[1]; r.children[2].textContent = L[3];
+      if (animate) r.className = "in";
+      rows.insertBefore(r, rows.firstChild);
+      while (rows.children.length > 3) rows.removeChild(rows.lastChild);
+    }
+    addLead(false); addLead(false); addLead(false);
+    if (!reduce) { var crmT = null; onScreen(rows, function (v) { if (v && !crmT) crmT = setInterval(function () { addLead(true); }, 2400); else if (!v && crmT) { clearInterval(crmT); crmT = null; } }); }
+  }
+  var card = $("tv-card"), timer = $("tv-timer");
+  if (card) {
+    var col = 0, mins = 130;
+    function moveCard() {
+      col = (col + 1) % 3;
+      card.style.setProperty("--col", col);
+      card.classList.toggle("done", col === 2);
+      if (col === 1) { mins += 25 + Math.round(Math.random() * 20); if (timer) timer.textContent = Math.floor(mins / 60) + "h " + (mins % 60) + "m"; }
+    }
+    if (!reduce) { var pmT = null; onScreen(card, function (v) { if (v && !pmT) pmT = setInterval(moveCard, 1900); else if (!v && pmT) { clearInterval(pmT); pmT = null; } }); }
+  }
+
   /* ---------- 5. Scroll progress line under the header ---------- */
   var header = document.querySelector(".site-header");
   if (header) {

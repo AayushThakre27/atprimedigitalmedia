@@ -46,7 +46,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261223b">
+  <link rel="stylesheet" href="/styles.css?v=20261223c">
 
   <!-- ============ Structured data ============ -->
   <script type="application/ld+json">
@@ -254,7 +254,7 @@
       <div class="container hero-top">
         <div class="hero-copy">
           <p class="hero-tagline">Marketing Engineered.</p>
-          <p class="hero-auto"><span class="sr-only">We automate lead capture, WhatsApp follow-ups, lead scoring, ad reporting, SEO content and review requests.</span><span class="ha-row" aria-hidden="true"><span class="ha-label">We automate</span><span class="ha-word"><span class="hero-type" id="hero-type">lead capture</span><span class="hero-caret"></span></span></span></p>
+          <p class="hero-auto"><span class="sr-only">We automate lead capture, WhatsApp follow-ups, lead scoring, ad reporting, SEO content and review requests.</span><span class="ha-row" aria-hidden="true">We automate <span class="hero-type" id="hero-type">lead capture</span><span class="hero-caret"></span></span></p>
           <p class="hero-lede answer">AT Prime Digital Media is an AI-first digital marketing agency in Nagpur. We connect SEO, ads, WhatsApp, email and social media through AI-powered automation, so every lead is captured, followed up and converted.</p>
           <div class="hero-actions">
             <a href="#automation" class="btn btn-dark btn-lg">See How It Works</a>
@@ -424,6 +424,10 @@
             <ul class="tool-tags" aria-label="Access"><li>Invite Only</li><li>Paid Plan</li></ul>
             <h3 id="crm-name">AT Prime CRM</h3>
             <p class="tool-line">Every enquiry from your website and ads lands in one place, with where it came from and who to call first.</p>
+            <div class="tool-viz tv-crm" aria-hidden="true">
+              <p class="tv-head"><span class="tv-live"></span>Leads <em>example</em></p>
+              <ul class="tv-rows" id="tv-crm-rows"></ul>
+            </div>
             <ul class="tool-points">
               <li>Enquiries from your website forms saved the moment they arrive</li>
               <li>Source for every lead: campaign, keyword and ad click</li>
@@ -441,6 +445,13 @@
             <ul class="tool-tags" aria-label="Access"><li>Invite Only</li><li>Paid Plan</li></ul>
             <h3 id="projects-name">Prime Projects</h3>
             <p class="tool-line">Every task, deadline and invoice for your client work in one place, from any phone or laptop.</p>
+            <div class="tool-viz tv-pm" aria-hidden="true">
+              <p class="tv-head"><span class="tv-live"></span>Website redesign <em>example</em><b class="tv-timer" id="tv-timer">2h 10m</b></p>
+              <div class="tv-board" id="tv-board">
+                <div class="tv-col"><span>To do</span></div><div class="tv-col"><span>Doing</span></div><div class="tv-col"><span>Done</span></div>
+                <i class="tv-card" id="tv-card">Landing page</i>
+              </div>
+            </div>
             <ul class="tool-points">
               <li>Boards for every project, with tasks, owners and deadlines</li>
               <li>Progress your clients can see without chasing you</li>
@@ -895,7 +906,7 @@
   <script src="/script.js?v=motion1" defer></script>
   <script src="/popup.js?v=6" defer></script>
   <script src="/tools.js?v=1" defer></script>
-  <script src="/motion.js?v=2" defer></script>
+  <script src="/motion.js?v=3" defer></script>
   <script>
     (function () {
       var fig = document.getElementById("reach-map");
