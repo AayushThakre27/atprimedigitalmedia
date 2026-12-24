@@ -20,17 +20,22 @@
   var canvas = $("hero-flow"), hero = canvas && canvas.closest(".hero"), target = $("hero-form");
   var chips = all(".hs-chip");
   if (canvas && hero && target && chips.length && canvas.getContext) {
-    var ctx = canvas.getContext("2d"), W = 0, H = 0, lanes = [], dots = [], rings = [], running = false, last = 0, tx = 0, ty = 0, enabled = true;
+    var ctx = canvas.getContext("2d"), W = 0, H = 0, lanes = [], dots = [], rings = [], running = false, last = 0, tx = 0, ty = 0;
     function layout() {
       var r = hero.getBoundingClientRect(), f = target.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = r.width; H = r.height;
-      enabled = W >= 900; // phones: the chips pulse on their own, no lines over the text
+      var phone = W < 900; // phones: the form sits under the chips, so lines drop straight down into it
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       canvas.style.width = W + "px"; canvas.style.height = H + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      tx = f.left - r.left - 2; ty = f.top - r.top + f.height * 0.5;
+      if (phone) { tx = f.left - r.left + f.width / 2; ty = f.top - r.top - 1; }
+      else { tx = f.left - r.left - 2; ty = f.top - r.top + f.height * 0.5; }
       lanes = chips.map(function (c, i) {
         var b = c.getBoundingClientRect(), sx = b.left - r.left + b.width / 2, sy = b.bottom - r.top + 2;
+        if (phone) {
+          var gap = ty - sy;
+          return { chip: c, p: [sx, sy, sx, sy + gap * 0.55, tx + (sx - tx) * 0.25, ty - gap * 0.45, tx, ty], next: 600 + i * 420 + Math.random() * 900 };
+        }
         // drop below the chip, sweep right under the copy, rise into the form
         var dip = 44 + i * 9;
         return { chip: c, p: [sx, sy, sx + 30, sy + dip, tx - 140 - i * 6, ty + 30 + (i - 3) * 8, tx, ty], next: 600 + i * 420 + Math.random() * 900 };
@@ -45,7 +50,7 @@
     function draw(now) {
       var dt = Math.min(48, now - (last || now)); last = now;
       ctx.clearRect(0, 0, W, H);
-      if (enabled) {
+      {
         lanes.forEach(function (l, i) {
           var p = l.p;
           ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.bezierCurveTo(p[2], p[3], p[4], p[5], p[6], p[7]);
@@ -74,9 +79,6 @@
           ctx.beginPath(); ctx.arc(tx, ty, R.r, 0, 6.283); ctx.strokeStyle = "rgba(15, 58, 64," + R.a + ")"; ctx.lineWidth = 1.5; ctx.stroke();
         }
         ctx.beginPath(); ctx.arc(tx, ty, 4.5, 0, 6.283); ctx.fillStyle = "#0F3A40"; ctx.fill();
-      } else if (running) {
-        // phones: light the chips one after another
-        lanes.forEach(function (l) { l.next -= dt; if (l.next <= 0) { ping(l.chip); l.next = 3800 + Math.random() * 2600; } });
       }
       if (running && !reduce) requestAnimationFrame(draw);
     }
